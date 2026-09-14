@@ -54,13 +54,13 @@ describe("AccessibiliteGaugeChart", () => {
 
         it("affiche le sous-titre avec le bon comptage", () => {
             render(<AccessibiliteGaugeChart data={[auditedApp, nonAuditedApp]} />);
-            expect(screen.getByText(/1 application auditée sur 2/)).toBeInTheDocument();
+            expect(screen.getByText(/1 module audité sur 2/)).toBeInTheDocument();
         });
 
-        it("affiche 'applications' au pluriel pour plusieurs auditées", () => {
+        it("affiche 'modules' au pluriel pour plusieurs audités", () => {
             const app2 = makeApp({ scoreAuditA11y: 60, applicationName: "App 2" });
             render(<AccessibiliteGaugeChart data={[auditedApp, app2]} />);
-            expect(screen.getByText(/2 applications auditées sur 2/)).toBeInTheDocument();
+            expect(screen.getByText(/2 modules audités sur 2/)).toBeInTheDocument();
         });
 
         it("rend le composant ECharts", () => {
@@ -98,9 +98,9 @@ describe("AccessibiliteGaugeChart", () => {
             expect(option.series[0].data[0].value).toBe(0);
         });
 
-        it("affiche '0 application auditée sur 0'", () => {
+        it("affiche '0 module audité sur 0'", () => {
             render(<AccessibiliteGaugeChart data={[]} />);
-            expect(screen.getByText(/0 application auditée sur 0/)).toBeInTheDocument();
+            expect(screen.getByText(/0 module audité sur 0/)).toBeInTheDocument();
         });
 
         it("gère les apps avec scoreAuditA11y null", () => {
@@ -156,17 +156,17 @@ describe("AccessibiliteAuditedAppsChart", () => {
 
         it("affiche le titre", () => {
             render(<AccessibiliteAuditedAppsChart data={[appA]} />);
-            expect(screen.getByText("Résultats des audits par application")).toBeInTheDocument();
+            expect(screen.getByText("Résultats des audits par module")).toBeInTheDocument();
         });
 
         it("affiche le bon comptage dans le sous-titre", () => {
             render(<AccessibiliteAuditedAppsChart data={[appA, appB]} />);
-            expect(screen.getByText(/2 applications auditées/)).toBeInTheDocument();
+            expect(screen.getByText(/2 modules audités/)).toBeInTheDocument();
         });
 
-        it("affiche le singulier pour une seule app", () => {
+        it("affiche le singulier pour un seul module", () => {
             render(<AccessibiliteAuditedAppsChart data={[appA]} />);
-            expect(screen.getByText(/1 application auditée/)).toBeInTheDocument();
+            expect(screen.getByText(/1 module audité/)).toBeInTheDocument();
         });
 
         it("rend le composant ECharts", () => {

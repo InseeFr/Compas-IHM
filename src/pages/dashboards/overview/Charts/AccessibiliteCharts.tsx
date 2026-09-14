@@ -65,7 +65,7 @@ export function AccessibiliteGaugeChart({ data }: Readonly<A11yProps>) {
         <Box>
             <ChartTitle>Couverture des audits accessibilité</ChartTitle>
             <ChartSubtitle>
-                {auditedCount} application{auditedCount > 1 ? "s" : ""} auditée
+                {auditedCount} module{auditedCount > 1 ? "s" : ""} audité
                 {auditedCount > 1 ? "s" : ""} sur {total}
             </ChartSubtitle>
             <ReactECharts
@@ -240,9 +240,9 @@ export function AccessibiliteAuditedAppsChart({ data }: Readonly<A11yProps>) {
 
     return (
         <Box>
-            <ChartTitle>Résultats des audits par application</ChartTitle>
+            <ChartTitle>Résultats des audits par module</ChartTitle>
             <ChartSubtitle>
-                {apps.length} application{apps.length > 1 ? "s" : ""} auditée{apps.length > 1 ? "s" : ""}
+                {apps.length} module{apps.length > 1 ? "s" : ""} audité{apps.length > 1 ? "s" : ""}
             </ChartSubtitle>
             <A11yGradeLegend />
             <ReactECharts
