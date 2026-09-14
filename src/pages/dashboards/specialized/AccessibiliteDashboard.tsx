@@ -8,55 +8,98 @@ import {
     AccessibiliteAuditedAppsChart
 } from "../overview/Charts/AccessibiliteCharts";
 
-import { formattedApps } from "pages/indicateurs/main-indicator/formatted-mod-and-app";
-
-import {
-    getApplications1,
-    getIndicateurQualiteByApplicationByDate,
-    getApplications2,
-    listerApplicationsMeteo,
-    getApplications,
-    listerApplicationA11y,
-    getIndicateurSecuriteByApplication,
-    getMaturiteCloud
-} from "todos-api/client.gen";
+import type { GlobalIndicator } from "models/indicateurs";
+import type { IndicateursModuleA11Y, Module } from "todos-api/client.gen";
+import { listerModulesA11y, getModules } from "todos-api/client.gen";
 import { useQueryDashboard } from "hooks/useQueryDashboard";
+
+const mapA11yModulesToGlobalIndicators = (
+    modulesA11y: IndicateursModuleA11Y[],
+    modules: Module[]
+): GlobalIndicator[] => {
+    const modulesByName = new Map(modules.map(m => [m.modName, m]));
+
+    return modulesA11y.map(a11y => {
+        const module = modulesByName.get(a11y.modName || "");
+        return {
+            applicationName: a11y.modName || a11y.nameApplication || "NR",
+            appNameLong: module?.appName,
+            sndi: a11y.sndi || module?.sndi || "NR",
+            domaine: a11y.domaineSndi || module?.domaineSndi || "NR",
+            domaineFonc: module?.domaineFonctionnel || "NR",
+            isModule: true,
+            // A11y fields
+            lettreA11y: a11y.notation,
+            scoreAuditA11y: a11y.scoreAudit,
+            typeAuditA11yId: a11y.typeAuditId,
+            typeAuditA11yLibelle: a11y.typeAuditLibelle,
+            declarationA11y: a11y.isDeclaration,
+            dateDeclarationA11y: a11y.dateDeclaration,
+            // Default values for other fields to maintain compatibility
+            lettreCouvertureTestUnitaire: "NR",
+            lettreFiabilite: "NR",
+            lettreDetteTechnique: "NR",
+            lettreGlobaleSecurite: "NR",
+            pourcentageCouvertureTestUniaire: "NR",
+            nbLigneCode: "NR",
+            nbLigneCodeTotal: "NR",
+            nbLigneCodeNonTeste: "NR",
+            nbCveCritical: "NR",
+            nbCveHigh: "NR",
+            nbCveLow: "NR",
+            nbCveMedium: "NR",
+            lettreCve: "NR",
+            delaiVmNonMiseAjour: "NR",
+            nbVmNonMaj: "NR",
+            grade: a11y.notation || "NR",
+            // Devops
+            lettreContributorCount: "NR",
+            lettreDeploymentCount: "NR",
+            lettreDistanceCount: "NR",
+            distanceCount: "NR",
+            nbDeploymentCount: "NR",
+            nbContributorCount: "NR",
+            // Meteo
+            meteo: undefined,
+            meteoCommentaire: "NR",
+            dateMeteoCommentaire: "NR",
+            // Green IT
+            conso: "NR",
+            consoNormalized: "NR",
+            impactNormalized: "NR",
+            gaspillage: "NR",
+            lettreGreen: "NR",
+            // Cloud
+            maturite: "NR",
+            scoreBenefice: "NR",
+            scoreComplexite: "NR",
+            scoreOrga: "NR",
+            scoreTechnique: "NR",
+            progressionDeploy: "NR",
+            progressionArchi: "NR",
+            progressionTechnos: "NR",
+            progressionCloud: "NR",
+            progressionDevops: "NR",
+            progressionMateqip: "NR",
+            // Quality
+            lettreQualiteGenerale: "NR",
+            detteTechnique: "NR"
+        };
+    });
+};
 
 const AccessibiliteDashboard = () => {
     const fetchData = async () => {
         try {
-            const [
-                apps,
-                qualiteAppData,
-                devopsAppData,
-                meteoData,
-                consoAppData,
-                a11yDataApps,
-                securiteApps,
-                maturiteCloudApps
-            ] = await Promise.all([
-                getApplications1(),
-                getIndicateurQualiteByApplicationByDate(),
-                getApplications2(),
-                listerApplicationsMeteo(),
-                getApplications("VM"),
-                listerApplicationA11y(),
-                getIndicateurSecuriteByApplication(),
-                getMaturiteCloud()
+            const [modulesA11y, modules] = await Promise.all([
+                listerModulesA11y(),
+                getModules()
             ]);
 
-            return formattedApps({
-                apps,
-                qualiteAppData,
-                devopsAppData,
-                meteoData,
-                consoAppData,
-                a11yDataApps,
-                securiteApps,
-                maturiteCloudApps
-            });
+            return mapA11yModulesToGlobalIndicators(modulesA11y, modules);
         } catch (error) {
             console.error("Erreur chargement données accessibilité:", error);
+            return [];
         }
     };
 

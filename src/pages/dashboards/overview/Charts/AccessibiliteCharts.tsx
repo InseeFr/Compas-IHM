@@ -12,7 +12,9 @@ const GRADE_A11Y_COLORS: Record<string, string> = {
     C: "#8bc34a",
     D: "#fbc02d",
     E: "#f57c00",
-    F: "#d32f2f"
+    F: "#d32f2f",
+    G: "#d32f2f",
+    H: "#d32f2f"
 };
 
 function gradeA11yColor(g: string | undefined) {
@@ -176,6 +178,39 @@ export function AccessibiliteGaugeChart({ data }: Readonly<A11yProps>) {
 
 // ─── 2. BARRES — Apps auditées uniquement (score > 0) ───────────────────────
 
+// Légende des couleurs pour les notes A11y
+const A11Y_GRADE_LABELS: Record<string, string> = {
+    A: "Conforme (A)",
+    B: "Partiellement conforme (B)",
+    C: "Partiellement conforme (C)",
+    D: "Non conforme (D)",
+    E: "Non conforme (E)",
+    F: "Non conforme (F)",
+    G: "Non conforme (G)",
+    H: "Non conforme (H)"
+};
+
+function A11yGradeLegend() {
+    return (
+        <Box display="flex" flexWrap="wrap" gap={2} justifyContent="center" mt={1} mb={2} component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+            {Object.entries(GRADE_A11Y_COLORS).map(([grade, color]) => (
+                <Box key={grade} display="flex" alignItems="center" gap={1} component="li">
+                    <Box
+                        width={16}
+                        height={16}
+                        bgcolor={color}
+                        borderRadius="2px"
+                        aria-label={`Couleur pour la note ${grade}`}
+                    />
+                    <Typography variant="caption" color="text.secondary">
+                        {A11Y_GRADE_LABELS[grade] || `Note ${grade}`}
+                    </Typography>
+                </Box>
+            ))}
+        </Box>
+    );
+}
+
 export function AccessibiliteAuditedAppsChart({ data }: Readonly<A11yProps>) {
     const theme = useTheme();
     const isDark = theme.palette.mode === "dark";
@@ -209,6 +244,7 @@ export function AccessibiliteAuditedAppsChart({ data }: Readonly<A11yProps>) {
             <ChartSubtitle>
                 {apps.length} application{apps.length > 1 ? "s" : ""} auditée{apps.length > 1 ? "s" : ""}
             </ChartSubtitle>
+            <A11yGradeLegend />
             <ReactECharts
                 option={{
                     backgroundColor: "transparent",
@@ -261,7 +297,7 @@ export function AccessibiliteAuditedAppsChart({ data }: Readonly<A11yProps>) {
                                 position: "right",
                                 formatter: (p: any) => {
                                     const a = apps[p.dataIndex];
-                                    return `${a.score}%${a.hasDecla ? "  ✓" : ""}`;
+                                    return `${a.score}%`;
                                 },
                                 color: isDark ? "#ccc" : "#555",
                                 fontSize: 11,
