@@ -431,7 +431,7 @@ export interface IndicateursModuleA11Y {
     idModule?: number;
     modName?: string;
     idApplication?: number;
-    nameApplication?: string;
+    applicationName?: string;
     sndi?: string;
     domaineSndi?: string;
     dateMajInfosSaisie?: string;

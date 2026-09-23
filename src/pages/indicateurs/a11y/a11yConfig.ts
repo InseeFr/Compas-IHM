@@ -3,9 +3,9 @@ import type { A11yIndicateur } from "models/indicateurs";
 import type { Pagination } from "models/table-model";
 import { handleExportCsv, flattenRows, escapeCsvValue } from "utils/exportCsv";
 import type { IndicateursModuleA11Y, Module } from "todos-api/client.gen";
-import { AuditCell, DeclarationCell, IssueA11yCell } from "./A11yCell";
-import { generateAriaLabelCell } from "utils/accessibility-functions";
-import { BASE_COLONNE } from "constantes/constantes";
+import { AuditCell, DeclarationCell, IssueA11yCell, ScoreCell } from "./A11yCell";
+import { generateAriaLabelCell, muiAriaCell } from "utils/accessibility-functions";
+import { BASE_COLONNE_A11Y } from "constantes/constantes";
 import { ACCESSIBILITE_HEADERS, BASE_HEADERS } from "constantes/constantes-headers";
 
 export const OnExport = (table: MRT_TableInstance<A11yIndicateur>) => {
@@ -68,37 +68,36 @@ export const columnsTable = (): MRT_ColumnDef<A11yIndicateur>[] => {
             header: "Déclaration",
             accessorFn: row => row.declaration,
             Cell: DeclarationCell,
-            muiTableBodyCellProps: ({ cell, row }) => {
-                const value = cell.getValue<{ hasDeclaration: boolean; dateDeclaration: string }>();
-
-                const declaration: string = value?.hasDeclaration ? "Déclarée" : "Non Déclarée";
-                const date: string = value?.dateDeclaration || "Non renseignée";
-
-                return {
-                    "aria-label": generateAriaLabelCell(
-                        "Déclaration d'audit",
-                        row.original.modName,
-                        `Déclaration ${declaration}, Date: ${date}`,
-                        true
-                    )
+            muiTableBodyCellProps: ({ cell, row }) =>
+                muiAriaCell({ title: "Déclaration", cell: cell, row: row })
+        },
+        {
+            accessorKey: "audit.auditType",
+            header: "Audit",
+            Cell: AuditCell,
+            muiTableBodyCellProps: ({ cell, row }) =>
+                muiAriaCell({ title: "Audit", cell: cell, row: row }),
+            sortingFn: (rowA, rowB) => {
+                const auditPriority: Record<string, number> = {
+                    "NR": 0,
+                    "Aucun audit": 1,
+                    "Audit partiel": 2,
+                    "Audit complet externe": 3,
+                    "Audit complet": 4
                 };
+                const valA = rowA.original.audit?.auditType ?? "NR";
+                const valB = rowB.original.audit?.auditType ?? "NR";
+                const priorityA = auditPriority[valA] ?? 0;
+                const priorityB = auditPriority[valB] ?? 0;
+                return priorityA - priorityB;
             }
         },
         {
-            accessorKey: "audit",
-            header: "Audit",
-            Cell: AuditCell,
-            muiTableBodyCellProps: ({ cell, row }) => {
-                const value = cell.getValue<{ auditType: string; score: string; dateAudit: string }>();
-                return {
-                    "aria-label": generateAriaLabelCell(
-                        "Audit",
-                        row.original.modName,
-                        `Type d'audit ${value?.auditType}, date: ${value?.dateAudit}, score: ${value?.score}`,
-                        true
-                    )
-                };
-            }
+            accessorKey: "audit.score",
+            header: "Taux conformité RGAA (%)",
+            Cell: ScoreCell,
+            muiTableBodyCellProps: ({ cell, row }) =>
+                muiAriaCell({ title: "Score", cell: cell, row: row })
         },
         {
             accessorKey: "lettreIssueAccessibilite",
@@ -114,19 +113,20 @@ export const columnsTable = (): MRT_ColumnDef<A11yIndicateur>[] => {
             })
         }
     ];
-    return [...BASE_COLONNE<A11yIndicateur>(true), ...colonnes];
+    return [...BASE_COLONNE_A11Y<A11yIndicateur>(), ...colonnes];
 };
 
-const ValueOrDefaulf = (value?: string | number): string => {
+const ValueOrDefault = (value?: string | number): string => {
     return value ? String(value) : "NR";
 };
 
 export function formatIndicateur(item: IndicateursModuleA11Y, module?: Module): A11yIndicateur {
     return {
-        modName: ValueOrDefaulf(item.modName),
-        sndi: ValueOrDefaulf(item.sndi),
-        domaine: ValueOrDefaulf(item.domaineSndi),
-        domaineFonc: ValueOrDefaulf(module?.domaineFonctionnel),
+        applicationName: ValueOrDefault(item.applicationName),
+        modName: ValueOrDefault(item.modName),
+        sndi: ValueOrDefault(item.sndi),
+        domaine: ValueOrDefault(item.domaineSndi),
+        domaineFonc: ValueOrDefault(module?.domaineFonctionnel),
         notation: item.notation,
         lettreIssueAccessibilite: item.lettreIssueAccessibilite,
         nbIssueAccessibilite: item.nbIssueAccessibilite
@@ -135,13 +135,13 @@ export function formatIndicateur(item: IndicateursModuleA11Y, module?: Module): 
         declaration: item.isDeclaration
             ? {
                   hasDeclaration: item.isDeclaration,
-                  dateDeclaration: ValueOrDefaulf(item.dateDeclaration)
+                  dateDeclaration: ValueOrDefault(item.dateDeclaration)
               }
             : undefined,
         audit: {
-            dateAudit: ValueOrDefaulf(item.dateAudit),
-            auditType: ValueOrDefaulf(item.typeAuditLibelle),
-            score: ValueOrDefaulf(item.scoreAudit)
+            dateAudit: ValueOrDefault(item.dateAudit),
+            auditType: ValueOrDefault(item.typeAuditLibelle),
+            score: ValueOrDefault(item.scoreAudit)
         }
     };
 }

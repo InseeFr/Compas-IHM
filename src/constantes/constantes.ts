@@ -68,3 +68,27 @@ export const BASE_COLONNE = <T extends MRT_RowData>(isModule?: boolean): MRT_Col
             muiAriaCell({ title: "Service SNDI", cell: cell, row: row })
     }
 ];
+
+export const BASE_COLONNE_A11Y = <T extends MRT_RowData>(): MRT_ColumnDef<T>[] => [
+    {
+              accessorKey: "applicationName",
+              header: BASE_HEADERS.NOM_APPLICATION,
+              muiTableBodyCellProps: ({ cell, row }) => ({
+                   ...muiAriaCell({ title: "Application", cell: cell, row: row })
+              })
+    },
+    {
+              accessorKey: "modName",
+              header: BASE_HEADERS.NOM_MODULE,
+              enableGlobalFilter: false,
+              muiTableBodyCellProps: ({ cell, row }) =>
+                  muiAriaCell({ title: "Module", cell: cell, row: row })
+    },
+    {
+        accessorKey: "sndi",
+        header: BASE_HEADERS.SERVICE_DEV,
+        enableGlobalFilter: false,
+        muiTableBodyCellProps: ({ cell, row }) =>
+            muiAriaCell({ title: "Service SNDI", cell: cell, row: row })
+    }
+];

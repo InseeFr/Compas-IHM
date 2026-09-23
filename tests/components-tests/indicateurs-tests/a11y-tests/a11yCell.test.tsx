@@ -27,7 +27,7 @@ describe("IssueA11yCell", () => {
         const title = screen.getByTestId("tooltip-title");
         const content = screen.getByTestId("tooltip-content");
 
-        expect(title.textContent).toBe("Problème Sonar : 5");
+        expect(title.textContent).toBe("Nombre d’issue accessibilité sonar : 5");
         expect(content.textContent).toBe("A");
     });
 
@@ -36,7 +36,7 @@ describe("IssueA11yCell", () => {
             original: { nbIssueAccessibilite: "NR", lettreIssueAccessibilite: "B" }
         };
         render(<IssueA11yCell row={row} />);
-        expect(screen.getByTestId("tooltip-title").textContent).toBe("Problème Sonar : NR");
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Nombre d’issue accessibilité sonar : NR");
         expect(screen.getByTestId("tooltip-content").textContent).toBe("B");
     });
 
@@ -45,7 +45,7 @@ describe("IssueA11yCell", () => {
             original: { nbIssueAccessibilite: undefined, lettreIssueAccessibilite: undefined }
         };
         render(<IssueA11yCell row={row} />);
-        expect(screen.getByTestId("tooltip-title").textContent).toBe("Problème Sonar : NR");
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Nombre d’issue accessibilité sonar : NR");
         expect(screen.getByTestId("tooltip-content").textContent).toBe("NR");
     });
 });
@@ -65,7 +65,7 @@ describe("CellWithTooltip", () => {
 });
 
 describe("DeclarationCell", () => {
-    it('affiche "Déclarée" et la date lorsque la déclaration existe', () => {
+    it('affiche "Déclarée" avec la date en tooltip lorsque la déclaration existe', () => {
         const row = {
             original: {
                 declaration: {
@@ -77,18 +77,34 @@ describe("DeclarationCell", () => {
 
         render(<DeclarationCell row={row} />);
 
-        expect(screen.getByText("Déclarée")).toBeInTheDocument();
-        expect(screen.getByText("2024-01-10")).toBeInTheDocument();
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Date : 2024-01-10");
+        expect(screen.getByTestId("tooltip-content").textContent).toBe("Déclarée");
+    });
+
+    it('affiche "Non déclarée" lorsque la déclaration n\'existe pas', () => {
+        const row = {
+            original: {
+                declaration: {
+                    hasDeclaration: false,
+                    dateDeclaration: undefined
+                }
+            } as unknown as A11yIndicateur
+        };
+
+        render(<DeclarationCell row={row} />);
+
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Date : NR");
+        expect(screen.getByTestId("tooltip-content").textContent).toBe("Non déclarée");
     });
 });
 
 describe("AuditCell", () => {
-    it("affiche le type d'audit, le score et la date", () => {
+    it("affiche le type d'audit avec la date en tooltip", () => {
         const row = {
             original: {
                 audit: {
                     auditType: "RGAA",
-                    score: 85,
+                    score: "85",
                     dateAudit: "2023-12-01"
                 }
             } as unknown as A11yIndicateur
@@ -96,8 +112,20 @@ describe("AuditCell", () => {
 
         render(<AuditCell row={row} />);
 
-        expect(screen.getByText("Type d'audit: RGAA")).toBeInTheDocument();
-        expect(screen.getByText("Score: 85")).toBeInTheDocument();
-        expect(screen.getByText("Date d'audit: 2023-12-01")).toBeInTheDocument();
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Date : 2023-12-01");
+        expect(screen.getByTestId("tooltip-content").textContent).toBe("RGAA");
+    });
+
+    it("affiche NR si les données sont manquantes", () => {
+        const row = {
+            original: {
+                audit: undefined
+            } as unknown as A11yIndicateur
+        };
+
+        render(<AuditCell row={row} />);
+
+        expect(screen.getByTestId("tooltip-title").textContent).toBe("Date : NR");
+        expect(screen.getByTestId("tooltip-content").textContent).toBe("NR");
     });
 });

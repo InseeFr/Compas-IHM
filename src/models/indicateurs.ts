@@ -247,6 +247,7 @@ export interface SecuriteIndicateur {
 }
 
 export interface A11yIndicateur {
+    applicationName: string;
     modName: string;
     sndi: string;
     domaine: string;

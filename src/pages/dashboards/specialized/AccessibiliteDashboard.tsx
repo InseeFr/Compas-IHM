@@ -22,7 +22,7 @@ const mapA11yModulesToGlobalIndicators = (
     return modulesA11y.map(a11y => {
         const module = modulesByName.get(a11y.modName || "");
         return {
-            applicationName: a11y.modName || a11y.nameApplication || "NR",
+            applicationName: a11y.modName || a11y.applicationName || "NR",
             appNameLong: module?.appName,
             sndi: a11y.sndi || module?.sndi || "NR",
             domaine: a11y.domaineSndi || module?.domaineSndi || "NR",

@@ -131,7 +131,7 @@ export const ACCESSIBILITE_HEADERS = {
     DATE_DECLARATION: "Date de déclaration",
     TYPE_AUDIT: "Type d'audit",
     DATE_AUDIT: "Date d'audit",
-    ISSUE_SONAR: "Problème Sonar",
+    ISSUE_SONAR: "Accessibilté Sonar",
     NBR_ISSUE_SONAR: "Nombre d'issue Sonar"
 } as const;
 

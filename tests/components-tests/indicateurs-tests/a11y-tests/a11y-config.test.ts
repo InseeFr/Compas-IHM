@@ -53,6 +53,7 @@ describe("formatIndicateur", () => {
     it("doit formater correctement un module A11y", () => {
         const resultat = formatIndicateur(mockModule);
         const actual: A11yIndicateur = {
+            applicationName: "NR",
             modName: "Module1",
             sndi: "S1",
             domaine: "D1",
@@ -104,12 +105,14 @@ describe("columnsTable", () => {
         const colonnes = columnsTable();
 
         expect(colonnes.map(c => c.header)).toEqual([
+            "Nom d'application",
             "Nom de module",
             "Service dev.",
             "Notation Évaluation",
             "Déclaration",
             "Audit",
-            "Problème Sonar"
+            "Taux conformité RGAA (%)",
+            "Accessibilté Sonar"
         ]);
 
         const issueCol = colonnes.find(c => c.accessorKey === "lettreIssueAccessibilite");
@@ -149,6 +152,7 @@ describe("OnExport", () => {
     it("doit exporter correctement avec des valeurs manquantes", () => {
         const mockIncomplete: A11yIndicateur = {
             modName: "Module3",
+            applicationName: "Application",
             sndi: "S3",
             domaine: "D3",
             notation: undefined,
@@ -184,7 +188,7 @@ describe("OnExport", () => {
         ]);
     });
 
-    it("doit générer un aria-label Déclarée avec date", () => {
+    it("doit générer un aria-label Déclaration", () => {
         const colonnes = columnsTable();
 
         const col = colonnes.find(c => c.accessorKey === "declaration")!;
@@ -192,50 +196,55 @@ describe("OnExport", () => {
             typeof col.muiTableBodyCellProps === "function"
                 ? col.muiTableBodyCellProps({
                       cell: {
-                          getValue: () => ({
-                              hasDeclaration: true,
-                              dateDeclaration: "2024-10-01"
-                          })
+                          getValue: () => "Déclarée"
                       } as unknown as MRT_Cell<A11yIndicateur, unknown>,
                       column: {} as any,
                       row: {
+                          getParentRow: () => null,
                           original: {
-                              modName: "Mod1"
+                              modName: "Mod1",
+                              applicationName: "Mod1",
+                              isModule: true
                           }
-                      } as MRT_Row<A11yIndicateur>,
+                      } as unknown as MRT_Row<A11yIndicateur>,
                       table: {} as any
                   })
                 : col.muiTableBodyCellProps;
 
         expect(props!["aria-label"]).toBe(
             generateAriaLabelCell(
-                "Déclaration d'audit",
+                "Déclaration",
                 "Mod1",
-                "Déclaration Déclarée, Date: 2024-10-01",
-                true
+                "Déclarée",
+                true,
+                "Mod1"
             )
         );
     });
     it("doit générer un aria-label Audit", () => {
         const colonnes = columnsTable();
 
-        const col = colonnes.find(c => c.accessorKey === "audit")!;
+        const col = colonnes.find(c => c.accessorKey === "audit.auditType")!;
         const props =
             typeof col.muiTableBodyCellProps === "function"
                 ? col.muiTableBodyCellProps({
                       cell: {
-                          getValue: () => ({
-                              dateAudit: "2024-10-01",
-                              score: "10",
-                              auditType: "Audit Complet"
-                          })
+                          getValue: () => "Audit Complet"
                       } as unknown as MRT_Cell<A11yIndicateur, unknown>,
                       column: {} as any,
                       row: {
+                          getParentRow: () => null,
                           original: {
-                              modName: "Mod1"
+                              modName: "Mod1",
+                              applicationName: "Mod1",
+                              isModule: true,
+                              audit: {
+                                  auditType: "Audit Complet",
+                                  dateAudit: "2024-10-01",
+                                  score: "10"
+                              }
                           }
-                      } as MRT_Row<A11yIndicateur>,
+                      } as unknown as MRT_Row<A11yIndicateur>,
                       table: {} as any
                   })
                 : col.muiTableBodyCellProps;
@@ -244,8 +253,9 @@ describe("OnExport", () => {
             generateAriaLabelCell(
                 "Audit",
                 "Mod1",
-                "Type d'audit Audit Complet, date: 2024-10-01, score: 10",
-                true
+                "Audit Complet",
+                true,
+                "Mod1"
             )
         );
     });
