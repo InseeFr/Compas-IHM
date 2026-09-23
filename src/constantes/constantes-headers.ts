@@ -71,7 +71,8 @@ export const DEVOPS_HEADERS = {
     NB_MEP: "Nombre de MEP",
     DERNIERE_MEP: "Dernière MEP",
     NIVEAU_FRAICHEUR_MEP: "Niveau fraîcheur MEP",
-    DERNIERE_MEP_NOMBRE_JOURS: "Dernière MEP (nombre de jours)"
+    DERNIERE_MEP_NOMBRE_JOURS: "Dernière MEP (nombre de jours)",
+    NB_CONTRIBUTEURS: "Contributeur (nombre)"
 } as const;
 
 // ============================================================================
@@ -79,11 +80,12 @@ export const DEVOPS_HEADERS = {
 // ============================================================================
 export const GREENIT_HEADERS = {
     ...BASE_HEADERS,
+    // Colonnes globales
     CONSO_WH: "Consommation électrique VM (Wh)",
-    CPU_ALLOUE_GHZ: "CPU réservée VM (Ghz)",
-    RAM_ALLOUEE_GO: "RAM réservée VM (Go)",
+    CPU_ALLOUE: "CPU réservée VM (Ghz)",
+    RAM_ALLOUEE: "RAM réservée VM (Go)",
     DISQUE_ALLOUE_GO: "Stockage réservé VM (Go)",
-    NOMBRE_VM: "Nombre de VM",
+    NB_VM: "Nombre de VM",
     NIVEAU_GREENIT: "Niveau GreenIT",
     CONSO_GREENIT_BRUTE: "Conso GreenIT (Wh)",
     SCORE_CONSO_GREENIT: "Score conso GreenIT (normalisé)",
@@ -91,22 +93,31 @@ export const GREENIT_HEADERS = {
     SCORE_GASPILLAGE_GREENIT: "Score gaspillage GreenIT",
     STOCKAGE_ALLOUE_APPLISHARE: "Stockage réservé applishare (Go)",
     STOCKAGE_UTILISE_APPLISHARE: "Stockage utilisé applishare (Go)",
-    // Colonnes globales
-    NB_VM: "Nb VM",
-    CPU_ALLOUE: "CPU alloué (GHz)",
+    NB_MAXI_POD: "Nombre (maxi) de POD",
+    STOCKAGE_UTILISE_KUBE: "Stockage utilisé Kube (Go)",
+    STOCKAGE_UTILISE_S3: "Stockage utilisé S3 (Go)",
+    CPU_UTILISE_KUBE: "CPU utilisée Kube (heure)",
+    RAM_UTILISE_KUBE: "RAM utilisée Kube (Go)",
     CPU_MAXI: "CPU maxi (GHz)",
-    RAM_ALLOUEE: "RAM allouée (Go)",
     RAM_MAXI: "RAM maxi (Go)",
     DISQUE_ALLOUE: "Stockage réservé VM (Go)",
-    DISQUE_UTILISE: "Disque utilisé (Go)",
+    DISQUE_UTILISE_VM: "Stockage utilisé VM (Go)",
     // Colonnes prod
-    NB_VM_PROD: "Nb VM (prod)",
-    CPU_ALLOUE_PROD: "CPU alloué prod (GHz)",
+    NB_MAXI_POD_PROD: "Nombre (maxi) de POD prod",
+    STOCKAGE_UTILISE_KUBE_PROD: "Stockage utilisé Kube (Go) prod",
+    STOCKAGE_UTILISE_S3_PROD  : "Stockage utilisé S3 (Go) prod",
+    CPU_UTILISE_KUBE_PROD: "CPU utilisée Kube (heure) prod",
+    RAM_UTILISE_KUBE_PROD: "RAM utilisée Kube (Go) prod",
+    CONSO_WH_PROD: "Consommation électrique VM (Wh) prod",
+    STOCKAGE_ALLOUE_APPLISHARE_PROD: "Stockage réservé applishare (Go) prod",
+    STOCKAGE_UTILISE_APPLISHARE_PROD: "Stockage utilisé applishare (Go) prod",
+    NB_VM_PROD: "Nombre de VM prod",
+    CPU_ALLOUE_PROD: "CPU réservé VM (GHz) prod",
     CPU_MAXI_PROD: "CPU maxi prod (GHz)",
-    RAM_ALLOUEE_PROD: "RAM allouée prod (Go)",
+    RAM_ALLOUEE_PROD: "RAM réservée (Go) prod",
     RAM_MAXI_PROD: "RAM maxi prod (Go)",
-    DISQUE_ALLOUE_PROD: "Disque alloué prod (Go)",
-    DISQUE_UTILISE_PROD: "Disque utilisé prod (Go)",
+    DISQUE_ALLOUE_PROD: "Stockage réservé VM (Go) prod",
+    DISQUE_UTILISE_VM_PROD: "Stockage utilisé VM (Go) prod",
     CONSO_GREENIT_PROD_BRUTE: "Conso GreenIT prod (Wh)"
 } as const;
 
@@ -193,13 +204,11 @@ export const CSV_HEADERS = [
     GREENIT_HEADERS.RAM_ALLOUEE,
     GREENIT_HEADERS.RAM_MAXI,
     GREENIT_HEADERS.DISQUE_ALLOUE,
-    GREENIT_HEADERS.DISQUE_UTILISE,
     GREENIT_HEADERS.NB_VM_PROD,
     GREENIT_HEADERS.CPU_ALLOUE_PROD,
     GREENIT_HEADERS.CPU_MAXI_PROD,
     GREENIT_HEADERS.RAM_ALLOUEE_PROD,
     GREENIT_HEADERS.RAM_MAXI_PROD,
     GREENIT_HEADERS.DISQUE_ALLOUE_PROD,
-    GREENIT_HEADERS.DISQUE_UTILISE_PROD,
     GREENIT_HEADERS.CONSO_GREENIT_PROD_BRUTE
 ] as const;

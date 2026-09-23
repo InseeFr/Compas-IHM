@@ -65,7 +65,7 @@ export const formatOrNR = (value: number | null | undefined) =>
 export const formatOrNRWithUnit = (value: number | null | undefined) =>
     value == null ? "NR" : formatNumberWithSpaces(value);
 
-/* =========================================================EXPORT CSV========================================================= */
+/* =======================================================EXPORT CSV========================================================= */
 
 export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
     const headers = [
@@ -73,26 +73,34 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
         BASE_HEADERS.SERVICE_DEV,
         BASE_HEADERS.DOMAINE_DEV,
         BASE_HEADERS.DOMAINE_FONCTIONNEL,
-        GREENIT_HEADERS.NIVEAU_GREENIT,
-        GREENIT_HEADERS.CONSO_GREENIT_BRUTE,
-        GREENIT_HEADERS.SCORE_CONSO_GREENIT,
-        GREENIT_HEADERS.SCORE_IMPACT_GREENIT,
-        GREENIT_HEADERS.SCORE_GASPILLAGE_GREENIT,
+        // colonnes Kube
+        GREENIT_HEADERS.NB_MAXI_POD,
+        GREENIT_HEADERS.NB_MAXI_POD_PROD,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_KUBE,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_KUBE_PROD,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_S3,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_S3_PROD,
+        GREENIT_HEADERS.CPU_UTILISE_KUBE,
+        GREENIT_HEADERS.CPU_UTILISE_KUBE_PROD,
+        GREENIT_HEADERS.RAM_UTILISE_KUBE,
+        GREENIT_HEADERS.RAM_UTILISE_KUBE_PROD,
+        // colonnes VM
         GREENIT_HEADERS.NB_VM,
-        GREENIT_HEADERS.CPU_ALLOUE,
-        GREENIT_HEADERS.CPU_MAXI,
-        GREENIT_HEADERS.RAM_ALLOUEE,
-        GREENIT_HEADERS.RAM_MAXI,
-        GREENIT_HEADERS.DISQUE_ALLOUE,
-        GREENIT_HEADERS.DISQUE_UTILISE,
         GREENIT_HEADERS.NB_VM_PROD,
-        GREENIT_HEADERS.CPU_ALLOUE_PROD,
-        GREENIT_HEADERS.CPU_MAXI_PROD,
-        GREENIT_HEADERS.RAM_ALLOUEE_PROD,
-        GREENIT_HEADERS.RAM_MAXI_PROD,
+        GREENIT_HEADERS.DISQUE_ALLOUE,
         GREENIT_HEADERS.DISQUE_ALLOUE_PROD,
-        GREENIT_HEADERS.DISQUE_UTILISE_PROD,
-        GREENIT_HEADERS.CONSO_GREENIT_PROD_BRUTE
+        GREENIT_HEADERS.DISQUE_UTILISE_VM,
+        GREENIT_HEADERS.DISQUE_UTILISE_VM_PROD,
+        GREENIT_HEADERS.CPU_ALLOUE,
+        GREENIT_HEADERS.CPU_ALLOUE_PROD,
+        GREENIT_HEADERS.RAM_ALLOUEE,
+        GREENIT_HEADERS.RAM_ALLOUEE_PROD,
+        GREENIT_HEADERS.CONSO_WH,
+        GREENIT_HEADERS.CONSO_WH_PROD,
+        GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE,
+        GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE_PROD,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE_PROD,
     ].map(escapeCsvValue);
 
     const filteredRows: MRT_Row<GreenITIndicateur>[] = table.getPrePaginationRowModel().rows;
@@ -102,36 +110,38 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
 
         const baseFields = [data.applicationName, data.sndi, data.domaine, data.domaineFonc];
 
-        const greenItMetrics = [
-            getValue(data.lettreGreen),
-            getValue(data.consoGlobal),
-            getValue(data.consoNormalized),
-            getValue(data.impactNormalized),
-            getValue(data.gaspillage)
+        const variablesKube = [
+            getValue(data.nbPodMaxi),
+            getValue(data.nbPodMaxiProd),
+            getValue(data.pvcUsed),
+            getValue(data.pvcUsedProd),
+            getValue(data.s3Used),
+            getValue(data.s3UsedProd),
+            getValue(data.cpuUsed),
+            getValue(data.cpuUsedProd),
+            getValue(data.ramUsed),
+            getValue(data.ramUsedProd), 
         ];
 
-        const globalResources = [
+        const variablesVM = [
             getValue(data.nbVMGlobal),
-            getValue(data.cpuAllocatedGlobal),
-            getValue(data.cpuAllocatedGlobal),
-            getValue(data.ramAllocatedGlobal),
-            getValue(data.ramAllocatedGlobal),
-            getValue(data.diskAllocatedGlobal),
-            getValue(data.diskAllocatedGlobal)
-        ];
-
-        const prodResources = [
             getValue(data.nbVMProd),
-            getValue(data.cpuAllocatedProd),
-            getValue(data.cpuAllocatedProd),
-            getValue(data.ramAllocatedProd),
-            getValue(data.ramAllocatedProd),
+            getValue(data.diskAllocatedGlobal),
             getValue(data.diskAllocatedProd),
-            getValue(data.diskAllocatedProd),
-            getValue(data.consoProd)
+            getValue(data.diskUsed),
+            getValue(data.diskUsedProd),
+            getValue(data.cpuAllocatedGlobal),
+            getValue(data.cpuAllocatedProd),
+            getValue(data.ramAllocatedGlobal),
+            getValue(data.ramAllocatedProd),
+            getValue(data.consoGlobal),
+            getValue(data.consoProd),
+            getValue(data.asAllocated),
+            getValue(data.asAllocatedProd),
+            getValue(data.asUsed),
+            getValue(data.asUsedProd)
         ];
-
-        return [...baseFields, ...greenItMetrics, ...globalResources, ...prodResources]
+        return [...baseFields, ...variablesKube, ...variablesVM]
             .map(value => `"${value}"`)
             .join(",");
     };
@@ -376,7 +386,7 @@ export const paginationConfig: Pagination = {
 export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>[] => {
     const colonnes: MRT_ColumnDef<GreenITIndicateur>[] = [
         {
-            header: GREENIT_HEADERS.NOMBRE_VM, //ok
+            header: GREENIT_HEADERS.NB_VM,
             accessorKey: "_nbVmSort",
             Cell: ({ row }: MRT_RowData) => NbVMCell({ row }, view),
             sortingFn: sortHelper,
@@ -384,7 +394,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "Nombre de VM", cell: cell, row: row })
         },
         {
-            header: "Nombre (maxi) de POD", //ok
+            header: GREENIT_HEADERS.NB_MAXI_POD,
             accessorKey: "_nbPodMaxiSort",
             Cell: ({ row }: MRT_RowData) => NbPodCell({ row }, view),
             sortingFn: sortHelper,
@@ -392,7 +402,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "Nombre (maxi) de POD", cell: cell, row: row })
         },
         {
-            header: GREENIT_HEADERS.DISQUE_ALLOUE_GO, //ok
+            header: GREENIT_HEADERS.DISQUE_ALLOUE_GO,
             accessorKey: "_diskSort",
             Cell: ({ row }: MRT_RowData) => DiskAllocatedCell({ row }, view),
             sortingFn: sortHelper,
@@ -400,7 +410,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "stockage réservé VM (Go)", cell: cell, row: row })
         },
         {
-            header: "Stockage utilisé VM (Go)", //ok
+            header: GREENIT_HEADERS.DISQUE_UTILISE_VM,
             accessorKey: "_diskUsedSort",
             Cell: ({ row }: MRT_RowData) => DiskUsedCell({ row }, view),
             sortingFn: sortHelper,
@@ -408,7 +418,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "Stockage utilisé VM (Go)", cell: cell, row: row })
         },
         {
-            header: "Stockage utilisé Kube (Go)",
+            header: GREENIT_HEADERS.STOCKAGE_UTILISE_KUBE,
             accessorKey: "_pvcUsedSort",
             Cell: ({ row }: MRT_RowData) => PvcUsedCell({ row }, view),
             sortingFn: sortHelper,
@@ -416,7 +426,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "Stockage utilisé Kube (Go)", cell: cell, row: row })
         },
         {
-            header: "Stockage utilisé S3 (Go)",
+            header: GREENIT_HEADERS.STOCKAGE_UTILISE_S3,
             accessorKey: "_s3UsedSort",
             Cell: ({ row }: MRT_RowData) => S3UsedCell({ row }, view),
             sortingFn: sortHelper,
@@ -424,7 +434,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "Stockage utilisé S3 (Go)", cell: cell, row: row })
         },
         {
-            header: "CPU réservée VM (Ghz)",
+            header: GREENIT_HEADERS.CPU_ALLOUE,
             accessorKey: "_cpuSort",
             Cell: ({ row }: MRT_RowData) => CPUCell({ row }, view),
             sortingFn: sortHelper,
@@ -432,7 +442,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "CPU réservée VM (Ghz)", cell: cell, row: row })
         },
         {
-            header: "CPU utilisée Kube (heure)",
+            header: GREENIT_HEADERS.CPU_UTILISE_KUBE,
             accessorKey: "_cpuUsedSort",
             Cell: ({ row }: MRT_RowData) => CpuUsedCell({ row }, view),
             sortingFn: sortHelper,
@@ -440,7 +450,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "CPU utilisée Kube (heure)", cell: cell, row: row })
         },
         {
-            header: GREENIT_HEADERS.RAM_ALLOUEE_GO,
+            header: GREENIT_HEADERS.RAM_ALLOUEE,
             accessorKey: "_ramSort",
             Cell: ({ row }: MRT_RowData) => RamAlloueeCell({ row }, view),
             sortingFn: sortHelper,
@@ -448,7 +458,7 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
                 muiAriaCell({ title: "RAM réservée VM (Go)", cell: cell, row: row })
         },
         {
-            header: "RAM utilisée Kube (Go)",
+            header: GREENIT_HEADERS.RAM_UTILISE_KUBE,
             accessorKey: "_ramUsedSort",
             Cell: ({ row }: MRT_RowData) => RamUsedCell({ row }, view),
             sortingFn: sortHelper,

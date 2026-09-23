@@ -270,9 +270,9 @@ describe("Green IT - onExport", () => {
         expect(Array.isArray(csvData)).toBe(true);
 
         expect(csvData).toEqual([
-            `"App1","S1","D1","DF1","A","1000","C","D","B","10","2000","2000","3000","3000","4000","4000","8","1800","1800","2800","2800","3800","3800","900"`,
-            `"App2","S2","D2","DF2","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR"`
-        ]);
+        `"App1","S1","D1","DF1","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","10","8","4000","3800","NR","NR","2000","1800","3000","2800","1000","900","NR","NR","NR","NR"`,
+        `"App2","S2","D2","DF2","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR"`
+    ]);
     });
 });
 

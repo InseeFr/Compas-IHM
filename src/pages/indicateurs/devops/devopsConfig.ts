@@ -14,7 +14,8 @@ const getValueDevopsCSV = (row: MRT_Row<DevopsIndicateur>): string[] => {
         `"${row.original.lettreDeploymentCount ?? "NR"}"`,
         `"${row.original.lettreDistanceCount ?? "NR"}"`,
         `"${row.original.lettreGlobalDevops ?? "NR"}"`,
-        `"${row.original.distanceCount ?? "NR"}"`
+        `"${row.original.distanceCount ?? "NR"}"`,
+        `"${row.original.nbContributorCount ?? "NR"}"`
     ];
 };
 
@@ -29,7 +30,8 @@ export const onExport = (table: MRT_TableInstance<DevopsIndicateur>) => {
         DEVOPS_HEADERS.NB_MEP,
         DEVOPS_HEADERS.DERNIERE_MEP,
         DEVOPS_HEADERS.NIVEAU_FRAICHEUR_MEP,
-        DEVOPS_HEADERS.DERNIERE_MEP_NOMBRE_JOURS
+        DEVOPS_HEADERS.DERNIERE_MEP_NOMBRE_JOURS,
+        DEVOPS_HEADERS.NB_CONTRIBUTEURS
     ].map(escapeCsvValue);
 
     const filteredRows: MRT_Row<DevopsIndicateur>[] = flattenRows(table.getExpandedRowModel().rows);
