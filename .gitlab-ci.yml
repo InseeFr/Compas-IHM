@@ -1,5 +1,5 @@
 include:
-  - component: $CI_SERVER_FQDN/sndi-lille/ressources-communes/components/meta-component-js-kube/ci-js-kube@2.1.0
+  - component: $CI_SERVER_FQDN/sndi-lille/ressources-communes/components/meta-component-js-kube/ci-js-kube@2.2.0
     inputs:
       package_manager: "pnpm"
       node_extra_test_opts: ""

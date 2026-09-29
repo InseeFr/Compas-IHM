@@ -22,19 +22,19 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            components: path.resolve(__dirname, "src/components"),
-            hooks: path.resolve(__dirname, "src/hooks"),
-            utils: path.resolve(__dirname, "src/utils"),
-            types: path.resolve(__dirname, "src/types"),
-            pages: path.resolve(__dirname, "src/pages"),
-            models: path.resolve(__dirname, "src/models"),
-            routes: path.resolve(__dirname, "src/routes"),
-            themes: path.resolve(__dirname, "src/themes"),
-            "todos-api": path.resolve(__dirname, "src/todos-api"),
-            constantes: path.resolve(__dirname, "src/constantes"),
-            assets: path.resolve(__dirname, "src/assets"),
-            styles: path.resolve(__dirname, "src/styles"),
-            store: path.resolve(__dirname, "src/store")
+            components: path.resolve(import.meta.dirname, "src/components"),
+            hooks: path.resolve(import.meta.dirname, "src/hooks"),
+            utils: path.resolve(import.meta.dirname, "src/utils"),
+            types: path.resolve(import.meta.dirname, "src/types"),
+            pages: path.resolve(import.meta.dirname, "src/pages"),
+            models: path.resolve(import.meta.dirname, "src/models"),
+            routes: path.resolve(import.meta.dirname, "src/routes"),
+            themes: path.resolve(import.meta.dirname, "src/themes"),
+            "todos-api": path.resolve(import.meta.dirname, "src/todos-api"),
+            constantes: path.resolve(import.meta.dirname, "src/constantes"),
+            assets: path.resolve(import.meta.dirname, "src/assets"),
+            styles: path.resolve(import.meta.dirname, "src/styles"),
+            store: path.resolve(import.meta.dirname, "src/store")
         }
     },
     test: {
