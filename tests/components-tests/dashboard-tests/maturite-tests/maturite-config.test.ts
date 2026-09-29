@@ -27,8 +27,16 @@ describe("maturite-config", () => {
     describe("fetchMaturiteData", () => {
         it("devrait combiner et trier les données", async () => {
             (getMaturiteCloud as Mock).mockResolvedValue([
-                { applicationId: 2, scoreTechnique: "0.8", scoreOrga: "0.7" } as IndicateurApplicationMaturiteCloud,
-                { applicationId: 1, scoreTechnique: "0.5", scoreOrga: "0.6" } as IndicateurApplicationMaturiteCloud
+                {
+                    applicationId: 2,
+                    scoreTechnique: "0.8",
+                    scoreOrga: "0.7"
+                } as IndicateurApplicationMaturiteCloud,
+                {
+                    applicationId: 1,
+                    scoreTechnique: "0.5",
+                    scoreOrga: "0.6"
+                } as IndicateurApplicationMaturiteCloud
             ]);
             (getApplications1 as Mock).mockResolvedValue([
                 { idApplication: 1, appName: "App A" } as Application,

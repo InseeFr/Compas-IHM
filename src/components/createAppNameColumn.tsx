@@ -18,8 +18,8 @@ export function createAppNameColumn<T extends { appNameLong?: string }>(
             const appNameLong = row.original?.appNameLong;
             if (appNameLong) {
                 return (
-                    <Tooltip 
-                        title={appNameLong} 
+                    <Tooltip
+                        title={appNameLong}
                         placement="top"
                         arrow
                         slotProps={{
@@ -37,7 +37,7 @@ export function createAppNameColumn<T extends { appNameLong?: string }>(
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
-                                display: "inline-block",
+                                display: "inline-block"
                             }}
                         >
                             {value}
@@ -47,6 +47,6 @@ export function createAppNameColumn<T extends { appNameLong?: string }>(
             }
 
             return <span>{value}</span>;
-        },
+        }
     };
 }

@@ -144,9 +144,9 @@ describe("QualiteIndicateurTable", () => {
 
     it("fetchData appelle les deux endpoints et formate les résultats", async () => {
         (clientApi.getApplications1 as any).mockResolvedValue([
-        { idApplication: 1, appNameLong: "App1 long" },
-        { idApplication: 2, appNameLong: "App2 long" }
-    ]);
+            { idApplication: 1, appNameLong: "App1 long" },
+            { idApplication: 2, appNameLong: "App2 long" }
+        ]);
         let capturedFetchData: (() => Promise<any>) | undefined;
 
         (useQueryIndicators as any).mockImplementation(({ fetchData }: any) => {
@@ -165,7 +165,11 @@ describe("QualiteIndicateurTable", () => {
             mockApps.length + mockModules.length
         );
         // Les modules sont formatés avec isModule = true
-        expect(qualiteConfig.formatIndicateur).toHaveBeenCalledWith(mockModules[0], true, expect.any(Map));
+        expect(qualiteConfig.formatIndicateur).toHaveBeenCalledWith(
+            mockModules[0],
+            true,
+            expect.any(Map)
+        );
         // Le résultat concatène apps + modules
         expect(result).toHaveLength(mockApps.length + mockModules.length);
     });

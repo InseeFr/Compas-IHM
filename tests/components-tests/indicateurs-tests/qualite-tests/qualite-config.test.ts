@@ -248,7 +248,7 @@ describe("formatIndicateur — valeurs manquantes", () => {
             evolutionCouvertureTestUnitaire: null,
             evolutionDetteTechnique: null,
             evolutionFiabilite: null,
-            nbLigneCodeTotal: null,
+            nbLigneCodeTotal: null
         };
         const resultat = formatIndicateur(vide as any, false);
         expect(resultat.applicationName).toBe("NR");
@@ -341,7 +341,7 @@ describe("OnExport — cas limites", () => {
                 evolutionCouvertureTestUnitaire: null,
                 evolutionDetteTechnique: null,
                 evolutionFiabilite: null,
-            nbLigneCodeTotal: null,
+                nbLigneCodeTotal: null
             } as any,
             false
         );

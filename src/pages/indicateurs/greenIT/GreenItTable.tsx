@@ -19,11 +19,7 @@ import { GreenItDate } from "components/GreenItDate";
 import { FilterSidebar } from "components/filtersLayout/FilterSideBar";
 import { GreenItToggleButton } from "./GreenItCell";
 import { useTendanceContext } from "store/tendance-context";
-import {
-    getApplications,
-    getApplications1,
-    type GetApplicationsParams,
-} from "todos-api/client.gen";
+import { getApplications, getApplications1, type GetApplicationsParams } from "todos-api/client.gen";
 import { useInitTendanceDates, useValidDates } from "hooks/useCompasDataDate";
 
 const VM_COLUMNS = {
@@ -98,13 +94,13 @@ export const GreenItTable = () => {
         setColumnVisibility(newColumnVisibility);
     };
 
-     const fetchData = async () => {
+    const fetchData = async () => {
         try {
             const params: GetApplicationsParams = {
                 origine: stateTendance.dateFin,
                 passee: stateTendance.dateDebut
             };
-            
+
             const [applications, appGreenItKube, appGreenItVm] = await Promise.all([
                 getApplications1(),
                 getApplications("KUBE", params),

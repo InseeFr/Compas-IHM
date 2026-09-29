@@ -1,6 +1,6 @@
-import ThumbUpIcon from '@mui/icons-material/ThumbUp';
-import ThumbDownIcon from '@mui/icons-material/ThumbDown';
-import HorizontalRuleIcon from '@mui/icons-material/HorizontalRule'; // ou RemoveIcon
+import ThumbUpIcon from "@mui/icons-material/ThumbUp";
+import ThumbDownIcon from "@mui/icons-material/ThumbDown";
+import HorizontalRuleIcon from "@mui/icons-material/HorizontalRule"; // ou RemoveIcon
 
 export const TREND_CONFIG = {
     up: {

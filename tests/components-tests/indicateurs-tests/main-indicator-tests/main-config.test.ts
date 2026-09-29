@@ -61,11 +61,11 @@ describe("columnsGlobal", () => {
         });
 
         it("a une Cell personnalisée pour le tooltip", () => {
-        expect(nomColumn.Cell).toBeDefined();
+            expect(nomColumn.Cell).toBeDefined();
         });
         it("n'a pas de muiTableBodyCellProps (géré par la Cell du tooltip)", () => {
-        expect(nomColumn.muiTableBodyCellProps).toBeUndefined();
-    });
+            expect(nomColumn.muiTableBodyCellProps).toBeUndefined();
+        });
     });
 
     describe("colonne serviceDev", () => {

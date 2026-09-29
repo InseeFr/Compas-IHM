@@ -38,7 +38,9 @@ const projectDirPath = process.cwd();
 
     fs.writeFileSync(
         todosOpenApiJsonFilePath,
-        await fetch(`${todosApiUrl}/v3/api-docs`, { agent: httpsAgent }).then(response => response.text())
+        await fetch(`${todosApiUrl}/v3/api-docs`, { agent: httpsAgent }).then(response =>
+            response.text()
+        )
     );
 
     const orvalConfigFilePath = pathJoin(cacheDirPath, "orval.config.ts");

@@ -79,7 +79,7 @@ export const columnsTable = (): MRT_ColumnDef<A11yIndicateur>[] => {
                 muiAriaCell({ title: "Audit", cell: cell, row: row }),
             sortingFn: (rowA, rowB) => {
                 const auditPriority: Record<string, number> = {
-                    "NR": 0,
+                    NR: 0,
                     "Aucun audit": 1,
                     "Audit partiel": 2,
                     "Audit complet externe": 3,

@@ -88,7 +88,7 @@ export const buildMeteo = (
     meteos: Meteo[],
     allMonths: string[],
     domaineFoncByApp: Map<number, string>,
-    appNameLongMap?: Map<number | undefined, string | undefined>  
+    appNameLongMap?: Map<number | undefined, string | undefined>
 ): MeteoIndicateur[] => {
     const meteoByApp = new Map<number, MeteoIndicateur>();
 
@@ -139,7 +139,6 @@ export const columnsMeteo = (months: string[]): MRT_ColumnDef<MeteoIndicateur>[]
     const baseColumns: MRT_ColumnDef<MeteoIndicateur>[] = [
         createAppNameColumn<MeteoIndicateur>("applicationName", METEO_HEADERS.NOM)
     ];
-        
 
     const monthColumns: MRT_ColumnDef<MeteoIndicateur>[] = months.map(mk => ({
         id: `m-${mk}`,

@@ -13,10 +13,7 @@ export const StrategieCloudTable = () => {
 
     const fetchData = async () => {
         try {
-            const [applications, items] = await Promise.all([
-                getApplications1(),
-                getIndicateur()
-            ]);
+            const [applications, items] = await Promise.all([getApplications1(), getIndicateur()]);
             const appNameLongMap = new Map(
                 applications.map(app => [app.idApplication, app.appNameLong])
             );

@@ -195,7 +195,7 @@ describe("Intégration avec normalizeMaturite", () => {
     it("devrait gérer les valeurs normalisées correctement", () => {
         render(<OpportuniteBlock selectedApp={baseApp} />);
         render(<MaturiteBlock selectedApp={baseApp} />);
-        
+
         // Vérification que les pourcentages sont correctement affichés
         expect(screen.getAllByText(/%/)).toHaveLength(4);
     });
@@ -203,7 +203,7 @@ describe("Intégration avec normalizeMaturite", () => {
     it("devrait gérer selectedApp null dans tous les composants", () => {
         const { container: container1 } = render(<OpportuniteBlock selectedApp={null} />);
         const { container: container2 } = render(<MaturiteBlock selectedApp={null} />);
-        
+
         expect(container1).toBeEmptyDOMElement();
         expect(container2).toBeEmptyDOMElement();
     });

@@ -158,7 +158,7 @@ describe("DevopsIndicateurTable", () => {
     // ── fetchData (testé via useQueryIndicators) ──────────────────────────────
 
     it("fetchData appelle getApplications2 et getModules2 et formate les résultats", async () => {
-        (getApplications1 as any).mockResolvedValue([]); 
+        (getApplications1 as any).mockResolvedValue([]);
         (getApplications2 as any).mockResolvedValue(mockApps);
         (getModules1 as any).mockResolvedValue(mockModules);
 
@@ -186,7 +186,11 @@ describe("DevopsIndicateurTable", () => {
             mockApps.length + mockModules.length
         );
         // Les modules sont formatés avec isModule = true
-        expect(devopsConfig.formatIndicateur).toHaveBeenCalledWith(mockModules[0], "module", expect.any(Map));
+        expect(devopsConfig.formatIndicateur).toHaveBeenCalledWith(
+            mockModules[0],
+            "module",
+            expect.any(Map)
+        );
         // Le résultat est la concaténation apps + modules formatés
         expect(result).toHaveLength(mockApps.length + mockModules.length);
     });

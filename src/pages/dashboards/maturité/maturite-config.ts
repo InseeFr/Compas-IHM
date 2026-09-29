@@ -71,8 +71,7 @@ export const toPct = (score: number): string => `${Math.round(clamp01(score) * 1
  * Elle est toujours affichée avec un préfixe « - » pour rappeler qu'un score
  * élevé est *défavorable* (cf. maquette).
  */
-export const complexiteMagnitude = (v?: NumericInput): number =>
-    clamp01(Math.abs(formatNum(v, 0)));
+export const complexiteMagnitude = (v?: NumericInput): number => clamp01(Math.abs(formatNum(v, 0)));
 
 export const fmtComplexite = (v: number): string => `-${v.toFixed(2)}`;
 export const fmtBenefice = (v: number): string => `${v >= 0 ? "+" : "-"}${Math.abs(v).toFixed(2)}`;
@@ -127,8 +126,7 @@ export interface Classement {
 export function getClassement(score: number): Classement {
     const color = getScoreColor(score);
     if (score < 0.2) return { key: "tres-faible", label: "très faible", positive: false, color };
-    if (score <= 0.45)
-        return { key: "plutot-faible", label: "plutôt faible", positive: false, color };
+    if (score <= 0.45) return { key: "plutot-faible", label: "plutôt faible", positive: false, color };
     if (score <= 0.7) return { key: "assez-forte", label: "assez forte", positive: true, color };
     return { key: "forte", label: "forte", positive: true, color };
 }
@@ -211,11 +209,7 @@ export interface Conseil {
  * @param benefice      bénéfice 0..1
  * @param complexite    complexité 0..1 (magnitude, plus c'est haut plus c'est défavorable)
  */
-export function computeConseil(
-    scoreMaturite: number,
-    benefice: number,
-    complexite: number
-): Conseil {
+export function computeConseil(scoreMaturite: number, benefice: number, complexite: number): Conseil {
     const balance = benefice - complexite;
     const forte = scoreMaturite > 0.45;
     const showLiftShift = complexite < 0.22;

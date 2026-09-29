@@ -25,7 +25,6 @@ export interface IndicateurApplicationMaturite {
 
     applicationName?: string;
     appNameLong?: string;
-    
 }
 
 export interface DevopsIndicateur {

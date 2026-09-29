@@ -212,13 +212,7 @@ describe("OnExport", () => {
                 : col.muiTableBodyCellProps;
 
         expect(props!["aria-label"]).toBe(
-            generateAriaLabelCell(
-                "Déclaration",
-                "Mod1",
-                "Déclarée",
-                true,
-                "Mod1"
-            )
+            generateAriaLabelCell("Déclaration", "Mod1", "Déclarée", true, "Mod1")
         );
     });
     it("doit générer un aria-label Audit", () => {
@@ -250,13 +244,7 @@ describe("OnExport", () => {
                 : col.muiTableBodyCellProps;
 
         expect(props!["aria-label"]).toBe(
-            generateAriaLabelCell(
-                "Audit",
-                "Mod1",
-                "Audit Complet",
-                true,
-                "Mod1"
-            )
+            generateAriaLabelCell("Audit", "Mod1", "Audit Complet", true, "Mod1")
         );
     });
 });

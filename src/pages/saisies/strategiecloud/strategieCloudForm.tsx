@@ -88,59 +88,43 @@ export function StrategieCloudForm() {
     } = useForm<FormDemandeCreationStrategieCloud>({ defaultValues });
 
     const strategieCloud = useWatch({ control, name: "strategieCloud" });
-    const idsModule = useWatch({control,name: "idsModule"});
+    const idsModule = useWatch({ control, name: "idsModule" });
     const isCommentaryRequired =
         strategieCloud !== undefined && ["En cours", "Validée"].includes(strategieCloud);
-        useEffect(() => {
-    const chargerDerniereStrategie = async () => {
-        if (idsModule.length === 0) {
-            return;
-        }
-
-        try {
-            const strategies = await Promise.all(
-                idsModule.map(id => getDerniereStrategie(id))
-            );
-
-            const strategieCommune = getStrategieCommune(strategies);
-
-            if (strategieCommune) {
-
-                setValue(
-                    "strategieCloud",
-                    strategieCommune.strategieCloud ?? "A instruire"
-                );
-
-                setValue(
-                    "envCibleProd",
-                    strategieCommune.envCibleProd === "Cloud Externe"
-                        ? "cloud externe"
-                        : strategieCommune.envCibleProd ?? "Kube"
-                );
-
-                setValue(
-                    "commentaire",
-                    strategieCommune.commentaire ?? ""
-                );
-
-            } else {
-
-                setValue("strategieCloud", defaultValues.strategieCloud);
-                setValue("envCibleProd", defaultValues.envCibleProd);
-                setValue("commentaire", defaultValues.commentaire);
-
+    useEffect(() => {
+        const chargerDerniereStrategie = async () => {
+            if (idsModule.length === 0) {
+                return;
             }
 
-        } catch (error) {
-            console.error(
-                "Erreur lors de la récupération de la dernière stratégie cloud",
-                error
-            );
-        }
-    };
+            try {
+                const strategies = await Promise.all(idsModule.map(id => getDerniereStrategie(id)));
 
-    chargerDerniereStrategie();
-}, [idsModule, setValue, reset]);
+                const strategieCommune = getStrategieCommune(strategies);
+
+                if (strategieCommune) {
+                    setValue("strategieCloud", strategieCommune.strategieCloud ?? "A instruire");
+
+                    setValue(
+                        "envCibleProd",
+                        strategieCommune.envCibleProd === "Cloud Externe"
+                            ? "cloud externe"
+                            : (strategieCommune.envCibleProd ?? "Kube")
+                    );
+
+                    setValue("commentaire", strategieCommune.commentaire ?? "");
+                } else {
+                    setValue("strategieCloud", defaultValues.strategieCloud);
+                    setValue("envCibleProd", defaultValues.envCibleProd);
+                    setValue("commentaire", defaultValues.commentaire);
+                }
+            } catch (error) {
+                console.error("Erreur lors de la récupération de la dernière stratégie cloud", error);
+            }
+        };
+
+        chargerDerniereStrategie();
+    }, [idsModule, setValue, reset]);
 
     const creer: SubmitHandler<FormDemandeCreationStrategieCloud> = async data => {
         try {

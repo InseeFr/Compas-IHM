@@ -10,11 +10,6 @@ export type ViewMode = "global" | "prod" | "horsprod";
 
 export const BYTES_PER_GB = 1024 ** 3;
 
-// Fonction de filtre générique pour filtrer uniquement sur le nom d'application/module (pas les sous-modules)
-// Elle gère plusieurs cas :
-// - Objets avec isModule=true (modules) : exclus du filtre global
-// - Objets avec applicationName : filtre sur applicationName
-// - Objets avec modName mais pas applicationName : filtre sur modName
 export const filterByApplicationName = (row: unknown, search: string): boolean => {
     const r = row as { isModule?: boolean; applicationName?: string; modName?: string };
     if (r.isModule === true) return true;
@@ -71,18 +66,17 @@ export const BASE_COLONNE = <T extends MRT_RowData>(isModule?: boolean): MRT_Col
 
 export const BASE_COLONNE_A11Y = <T extends MRT_RowData>(): MRT_ColumnDef<T>[] => [
     {
-              accessorKey: "applicationName",
-              header: BASE_HEADERS.NOM_APPLICATION,
-              muiTableBodyCellProps: ({ cell, row }) => ({
-                   ...muiAriaCell({ title: "Application", cell: cell, row: row })
-              })
+        accessorKey: "applicationName",
+        header: BASE_HEADERS.NOM_APPLICATION,
+        muiTableBodyCellProps: ({ cell, row }) => ({
+            ...muiAriaCell({ title: "Application", cell: cell, row: row })
+        })
     },
     {
-              accessorKey: "modName",
-              header: BASE_HEADERS.NOM_MODULE,
-              enableGlobalFilter: false,
-              muiTableBodyCellProps: ({ cell, row }) =>
-                  muiAriaCell({ title: "Module", cell: cell, row: row })
+        accessorKey: "modName",
+        header: BASE_HEADERS.NOM_MODULE,
+        enableGlobalFilter: false,
+        muiTableBodyCellProps: ({ cell, row }) => muiAriaCell({ title: "Module", cell: cell, row: row })
     },
     {
         accessorKey: "sndi",

@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getStrategieCommune } from "pages/indicateurs/strategiecloud/strategieCloudUtils.tsx";
 
 describe("getStrategieCommune", () => {
-
     it("retourne la stratégie commune lorsque tous les modules ont les mêmes valeurs", () => {
-
         const strategie = {
             idMod: 1,
             strategieCloud: "En cours",
@@ -13,17 +11,11 @@ describe("getStrategieCommune", () => {
         };
 
         expect(
-            getStrategieCommune([
-                strategie,
-                { ...strategie, idMod: 2 },
-                { ...strategie, idMod: 3 }
-            ])
+            getStrategieCommune([strategie, { ...strategie, idMod: 2 }, { ...strategie, idMod: 3 }])
         ).toEqual(strategie);
-
     });
 
     it("retourne null lorsque la stratégie cloud est différente", () => {
-
         expect(
             getStrategieCommune([
                 {
@@ -40,11 +32,9 @@ describe("getStrategieCommune", () => {
                 }
             ])
         ).toBeNull();
-
     });
 
     it("retourne null lorsque l'environnement cible est différent", () => {
-
         expect(
             getStrategieCommune([
                 {
@@ -61,11 +51,9 @@ describe("getStrategieCommune", () => {
                 }
             ])
         ).toBeNull();
-
     });
 
     it("retourne null lorsque le commentaire est différent", () => {
-
         expect(
             getStrategieCommune([
                 {
@@ -82,11 +70,9 @@ describe("getStrategieCommune", () => {
                 }
             ])
         ).toBeNull();
-
     });
 
     it("retourne null lorsqu'un module n'a jamais eu de stratégie", () => {
-
         expect(
             getStrategieCommune([
                 {
@@ -103,17 +89,13 @@ describe("getStrategieCommune", () => {
                 }
             ])
         ).toBeNull();
-
     });
 
     it("retourne null lorsque la liste est vide", () => {
-
         expect(getStrategieCommune([])).toBeNull();
-
     });
 
     it("retourne la stratégie lorsqu'un seul module est présent", () => {
-
         const strategie = {
             idMod: 1,
             strategieCloud: "A instruire",
@@ -121,10 +103,6 @@ describe("getStrategieCommune", () => {
             commentaire: undefined
         };
 
-        expect(
-            getStrategieCommune([strategie])
-        ).toEqual(strategie);
-
+        expect(getStrategieCommune([strategie])).toEqual(strategie);
     });
-
 });

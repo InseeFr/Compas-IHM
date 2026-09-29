@@ -4,7 +4,8 @@ import {
     AuditCell,
     CellWithTooltip,
     DeclarationCell,
-    IssueA11yCell
+    IssueA11yCell,
+    ScoreCell
 } from "pages/indicateurs/a11y/A11yCell";
 import type { A11yIndicateur } from "models/indicateurs";
 import { describe, it, expect, vi } from "vitest";
@@ -16,6 +17,10 @@ vi.mock("components/ToolTipLayout", () => ({
             <div data-testid="tooltip-content">{content}</div>
         </div>
     )
+}));
+
+vi.mock("@mui/material", () => ({
+    Box: ({ children }: any) => <div data-testid="box">{children}</div>
 }));
 
 describe("IssueA11yCell", () => {
@@ -36,7 +41,9 @@ describe("IssueA11yCell", () => {
             original: { nbIssueAccessibilite: "NR", lettreIssueAccessibilite: "B" }
         };
         render(<IssueA11yCell row={row} />);
-        expect(screen.getByTestId("tooltip-title").textContent).toBe("Nombre d’issue accessibilité sonar : NR");
+        expect(screen.getByTestId("tooltip-title").textContent).toBe(
+            "Nombre d’issue accessibilité sonar : NR"
+        );
         expect(screen.getByTestId("tooltip-content").textContent).toBe("B");
     });
 
@@ -45,7 +52,9 @@ describe("IssueA11yCell", () => {
             original: { nbIssueAccessibilite: undefined, lettreIssueAccessibilite: undefined }
         };
         render(<IssueA11yCell row={row} />);
-        expect(screen.getByTestId("tooltip-title").textContent).toBe("Nombre d’issue accessibilité sonar : NR");
+        expect(screen.getByTestId("tooltip-title").textContent).toBe(
+            "Nombre d’issue accessibilité sonar : NR"
+        );
         expect(screen.getByTestId("tooltip-content").textContent).toBe("NR");
     });
 });
@@ -127,5 +136,63 @@ describe("AuditCell", () => {
 
         expect(screen.getByTestId("tooltip-title").textContent).toBe("Date : NR");
         expect(screen.getByTestId("tooltip-content").textContent).toBe("NR");
+    });
+});
+
+describe("ScoreCell", () => {
+    it("affiche le score correctement", () => {
+        const row = {
+            original: {
+                audit: {
+                    score: "85",
+                    auditType: "RGAA",
+                    dateAudit: "2023-12-01"
+                }
+            } as unknown as A11yIndicateur
+        };
+
+        render(<ScoreCell row={row} />);
+        expect(screen.getByTestId("box").textContent).toBe("85");
+    });
+
+    it("affiche NR si le score est NR", () => {
+        const row = {
+            original: {
+                audit: {
+                    score: "NR",
+                    auditType: "RGAA",
+                    dateAudit: "2023-12-01"
+                }
+            } as unknown as A11yIndicateur
+        };
+
+        render(<ScoreCell row={row} />);
+        expect(screen.getByTestId("box").textContent).toBe("NR");
+    });
+
+    it("affiche NR si le score est undefined", () => {
+        const row = {
+            original: {
+                audit: {
+                    score: undefined,
+                    auditType: "RGAA",
+                    dateAudit: "2023-12-01"
+                }
+            } as unknown as A11yIndicateur
+        };
+
+        render(<ScoreCell row={row} />);
+        expect(screen.getByTestId("box").textContent).toBe("NR");
+    });
+
+    it("affiche NR si audit est undefined", () => {
+        const row = {
+            original: {
+                audit: undefined
+            } as unknown as A11yIndicateur
+        };
+
+        render(<ScoreCell row={row} />);
+        expect(screen.getByTestId("box").textContent).toBe("NR");
     });
 });

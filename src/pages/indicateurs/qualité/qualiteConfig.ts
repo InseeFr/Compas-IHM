@@ -5,7 +5,13 @@ import type { IndicateurQualiteView } from "todos-api/client.gen";
 import { muiAriaCell } from "utils/accessibility-functions";
 import { BASE_COLONNE } from "constantes/constantes";
 import type { QualiteIndicateur } from "models/indicateurs";
-import { flattenRows, handleExportCsv, escapeCsvValue, getBaseValueCSV, computeDetteTechniqueJours } from "utils/exportCsv";
+import {
+    flattenRows,
+    handleExportCsv,
+    escapeCsvValue,
+    getBaseValueCSV,
+    computeDetteTechniqueJours
+} from "utils/exportCsv";
 import { QUALITE_HEADERS, BASE_HEADERS } from "constantes/constantes-headers";
 import { getTrend } from "../../../constantes/trend.utils";
 
@@ -77,7 +83,10 @@ export const columnsTable = (): MRT_ColumnDef<QualiteIndicateur>[] => {
     return [...BASE_COLONNE<QualiteIndicateur>(), ...colonnes];
 };
 
-export function formatIndicateur(item: IndicateurQualiteView, isModule = false, appNameLongMap?: Map<number | undefined, string | undefined>
+export function formatIndicateur(
+    item: IndicateurQualiteView,
+    isModule = false,
+    appNameLongMap?: Map<number | undefined, string | undefined>
 ): QualiteIndicateur {
     const defaultValue = "NR";
     const getApplicationName = () => {

@@ -30,8 +30,12 @@ export const DevopsIndicateurTable = () => {
                 applications.map(app => [app.idApplication, app.appNameLong])
             );
 
-            const formattedApplications = apps.map(app => formatIndicateur(app, "application", appNameLongMap));
-            const formattedModules = modules.map(module => formatIndicateur(module, "module", appNameLongMap));
+            const formattedApplications = apps.map(app =>
+                formatIndicateur(app, "application", appNameLongMap)
+            );
+            const formattedModules = modules.map(module =>
+                formatIndicateur(module, "module", appNameLongMap)
+            );
 
             return [...formattedApplications, ...formattedModules];
         } catch (error) {

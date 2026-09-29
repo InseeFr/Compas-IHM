@@ -65,7 +65,9 @@ const createQualiteIndicators = (qualite?: IndicateurQualiteView) => ({
     detteTechnique: qualite?.detteTechnique ? qualite.detteTechnique.replace(/\.00$/, "") : NR,
     nbLigneCode: qualite?.nbLigneCode ? qualite.nbLigneCode.replace(/\.00$/, "") : NR,
     nbLigneCodeTotal: qualite?.nbLigneCodeTotal ? qualite.nbLigneCodeTotal.replace(/\.00$/, "") : NR,
-    nbLigneCodeNonTeste: qualite?.nbLigneCodeNonTeste ? qualite.nbLigneCodeNonTeste.replace(/\.00$/, "") : NR
+    nbLigneCodeNonTeste: qualite?.nbLigneCodeNonTeste
+        ? qualite.nbLigneCodeNonTeste.replace(/\.00$/, "")
+        : NR
 });
 
 const createSecuriteIndicators = (securite?: IndicateurSecuriteView) => ({

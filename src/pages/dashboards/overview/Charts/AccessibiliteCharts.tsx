@@ -192,7 +192,16 @@ const A11Y_GRADE_LABELS: Record<string, string> = {
 
 function A11yGradeLegend() {
     return (
-        <Box display="flex" flexWrap="wrap" gap={2} justifyContent="center" mt={1} mb={2} component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+        <Box
+            display="flex"
+            flexWrap="wrap"
+            gap={2}
+            justifyContent="center"
+            mt={1}
+            mb={2}
+            component="ul"
+            sx={{ listStyle: "none", p: 0, m: 0 }}
+        >
             {Object.entries(GRADE_A11Y_COLORS).map(([grade, color]) => (
                 <Box key={grade} display="flex" alignItems="center" gap={1} component="li">
                     <Box

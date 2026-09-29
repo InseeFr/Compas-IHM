@@ -100,7 +100,8 @@ const ApplicationReportPreview: React.FC<Props> = ({ appDetails, modules, popula
                         <strong>Domaine fonctionnel :</strong> {appDetails.domaineFonc ?? "NR"}
                     </Typography>
                     <Typography tabIndex={0}>
-                        <strong>Application :</strong> {appDetails.applicationName} ({appDetails.appNameLong ?? "NR"})
+                        <strong>Application :</strong> {appDetails.applicationName} (
+                        {appDetails.appNameLong ?? "NR"})
                     </Typography>
                 </Box>
                 <Box

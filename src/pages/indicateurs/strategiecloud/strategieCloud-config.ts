@@ -116,7 +116,9 @@ export const columnsTable = (): MRT_ColumnDef<StrategieCloudIndicateur>[] => {
     return [...BASE_COLONNE<StrategieCloudIndicateur>(), ...colonnes];
 };
 
-export function formatIndicateur(item: IndicateurMaturiteView, appNameLongMap?: Map<number | undefined, string | undefined>
+export function formatIndicateur(
+    item: IndicateurMaturiteView,
+    appNameLongMap?: Map<number | undefined, string | undefined>
 ): StrategieCloudIndicateur {
     const isModule = item.isModule;
     return {

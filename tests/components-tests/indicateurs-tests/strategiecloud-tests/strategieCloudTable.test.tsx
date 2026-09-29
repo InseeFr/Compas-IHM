@@ -16,27 +16,28 @@ type MockTablePageLayoutProps = {
     renderTopCustom?: (args: { table: unknown }) => React.ReactNode;
 };
 
-const { mockGetIndicateur, mockGetApplications1, mockUseQueryIndicators, mockTablePageLayout } = vi.hoisted(() => ({
-    mockGetIndicateur: vi.fn(),
-    mockGetApplications1: vi.fn(),
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    mockUseQueryIndicators: vi.fn((_args: unknown) => ({
-        data: [],
-        isLoading: false,
-        modulesByApp: {},
-        filteredData: []
-    })),
-    mockTablePageLayout: vi.fn((props: MockTablePageLayoutProps) => (
-        <div>
-            <h1>{props.titleTable}</h1>
-            {props.isLoading && <div data-testid="loading">Chargement...</div>}
-            {props.renderTopCustom?.({ table: {} })}
-            <button data-testid="button-refresh" onClick={props.fetch}>
-                Rafraichir les données
-            </button>
-        </div>
-    ))
-}));
+const { mockGetIndicateur, mockGetApplications1, mockUseQueryIndicators, mockTablePageLayout } =
+    vi.hoisted(() => ({
+        mockGetIndicateur: vi.fn(),
+        mockGetApplications1: vi.fn(),
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        mockUseQueryIndicators: vi.fn((_args: unknown) => ({
+            data: [],
+            isLoading: false,
+            modulesByApp: {},
+            filteredData: []
+        })),
+        mockTablePageLayout: vi.fn((props: MockTablePageLayoutProps) => (
+            <div>
+                <h1>{props.titleTable}</h1>
+                {props.isLoading && <div data-testid="loading">Chargement...</div>}
+                {props.renderTopCustom?.({ table: {} })}
+                <button data-testid="button-refresh" onClick={props.fetch}>
+                    Rafraichir les données
+                </button>
+            </div>
+        ))
+    }));
 
 // ─── Mocks des modules ────────────────────────────────────────────────────────
 
@@ -213,9 +214,9 @@ describe("fetchData dans StrategieCloudTable", () => {
         mockGetIndicateur.mockResolvedValue(fakeItems);
 
         mockGetApplications1.mockResolvedValue([
-        { idApplication: 1, appNameLong: "Application A longue" },
-        { idApplication: 2, appNameLong: "Application B longue" }
-    ]);
+            { idApplication: 1, appNameLong: "Application A longue" },
+            { idApplication: 2, appNameLong: "Application B longue" }
+        ]);
 
         let capturedFetchData: (() => Promise<unknown>) | null = null;
         mockUseQueryIndicators.mockImplementationOnce((args: unknown) => {

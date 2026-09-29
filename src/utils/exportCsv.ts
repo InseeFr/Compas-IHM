@@ -54,19 +54,18 @@ export const sanitizeAllLignesCode = (
     nbLigneCodeTotal?: string | number,
     nbLigneCodeNonTeste?: string | number
 ): [string, string, string] => {
-    const hasSO = 
-        nbLigneCode === -1 || nbLigneCode === "-1" ||
-        nbLigneCodeTotal === -1 || nbLigneCodeTotal === "-1" ||
-        nbLigneCodeNonTeste === -1 || nbLigneCodeNonTeste === "-1";
-    
+    const hasSO =
+        nbLigneCode === -1 ||
+        nbLigneCode === "-1" ||
+        nbLigneCodeTotal === -1 ||
+        nbLigneCodeTotal === "-1" ||
+        nbLigneCodeNonTeste === -1 ||
+        nbLigneCodeNonTeste === "-1";
+
     if (hasSO) {
         return ["SO", "SO", "SO"];
     }
-    return [
-        sanitize(nbLigneCode),
-        sanitize(nbLigneCodeTotal),
-        sanitize(nbLigneCodeNonTeste)
-    ];
+    return [sanitize(nbLigneCode), sanitize(nbLigneCodeTotal), sanitize(nbLigneCodeNonTeste)];
 };
 
 export const formatValue = (value: string): string | number => {
@@ -102,7 +101,11 @@ export const formatMainCsvRow = (item: MRT_Row<GlobalIndicator>): string => {
         sanitize(computeDetteTechniqueJours(original.detteTechnique)),
         sanitize(original.lettreFiabilite),
         sanitize(original.lettreCve),
-        ...sanitizeAllLignesCode(original.nbLigneCode, original.nbLigneCodeTotal, original.nbLigneCodeNonTeste),
+        ...sanitizeAllLignesCode(
+            original.nbLigneCode,
+            original.nbLigneCodeTotal,
+            original.nbLigneCodeNonTeste
+        ),
         sanitize(formatValue(original.nbCveCritical)),
         sanitize(formatValue(original.nbCveHigh)),
         sanitize(formatValue(original.nbCveMedium)),

@@ -100,7 +100,7 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
         GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE,
         GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE_PROD,
         GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE,
-        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE_PROD,
+        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE_PROD
     ].map(escapeCsvValue);
 
     const filteredRows: MRT_Row<GreenITIndicateur>[] = table.getPrePaginationRowModel().rows;
@@ -120,7 +120,7 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
             getValue(data.cpuUsed),
             getValue(data.cpuUsedProd),
             getValue(data.ramUsed),
-            getValue(data.ramUsedProd), 
+            getValue(data.ramUsedProd)
         ];
 
         const variablesVM = [
@@ -141,9 +141,7 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
             getValue(data.asUsed),
             getValue(data.asUsedProd)
         ];
-        return [...baseFields, ...variablesKube, ...variablesVM]
-            .map(value => `"${value}"`)
-            .join(",");
+        return [...baseFields, ...variablesKube, ...variablesVM].map(value => `"${value}"`).join(",");
     };
 
     const csvData: string[] = filteredRows.map(row => buildCsvRow(row.original));
@@ -225,7 +223,9 @@ function getValue<T>(obj: T | undefined, key: keyof T): string {
     return value !== undefined && value !== null ? String(value) : DEFAULT_VALUE;
 }
 
-function getBaseAppGreen(app: IndicateurAppGreenKubeView | IndicateurAppGreenVmView, appNameLongMap?: Map<number | undefined, string | undefined>
+function getBaseAppGreen(
+    app: IndicateurAppGreenKubeView | IndicateurAppGreenVmView,
+    appNameLongMap?: Map<number | undefined, string | undefined>
 ): GreenITIndicateur {
     return {
         isModule: false,

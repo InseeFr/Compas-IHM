@@ -91,10 +91,7 @@ const mapA11yModulesToGlobalIndicators = (
 const AccessibiliteDashboard = () => {
     const fetchData = async () => {
         try {
-            const [modulesA11y, modules] = await Promise.all([
-                listerModulesA11y(),
-                getModules()
-            ]);
+            const [modulesA11y, modules] = await Promise.all([listerModulesA11y(), getModules()]);
 
             return mapA11yModulesToGlobalIndicators(modulesA11y, modules);
         } catch (error) {

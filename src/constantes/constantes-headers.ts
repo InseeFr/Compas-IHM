@@ -44,7 +44,6 @@ export const QUALITE_HEADERS = {
     NB_LIGNE_CODE: "Nb de ligne de code",
     NB_LIGNE_CODE_TOTALE: "Nb de ligne de code totale",
     NB_LIGNE_CODE_NON_TESTE: "Nb de ligne de code non testé"
-
 } as const;
 
 // ============================================================================
@@ -105,7 +104,7 @@ export const GREENIT_HEADERS = {
     // Colonnes prod
     NB_MAXI_POD_PROD: "Nombre (maxi) de POD prod",
     STOCKAGE_UTILISE_KUBE_PROD: "Stockage utilisé Kube (Go) prod",
-    STOCKAGE_UTILISE_S3_PROD  : "Stockage utilisé S3 (Go) prod",
+    STOCKAGE_UTILISE_S3_PROD: "Stockage utilisé S3 (Go) prod",
     CPU_UTILISE_KUBE_PROD: "CPU utilisée Kube (heure) prod",
     RAM_UTILISE_KUBE_PROD: "RAM utilisée Kube (Go) prod",
     CONSO_WH_PROD: "Consommation électrique VM (Wh) prod",

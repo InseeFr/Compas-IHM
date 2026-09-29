@@ -10,14 +10,18 @@ import { FilterSidebar } from "components/filtersLayout/FilterSideBar";
 import { fetchMaturiteData } from "./maturite-config";
 import { DisclaimerMaturity, MaturiteBlock, OpportuniteBlock } from "./MaturiteContent";
 
+export function getLabel(app: IndicateurApplicationMaturite): string {
+    return (
+        app.applicationName ??
+        (app.applicationId ? `Application ${app.applicationId}` : "Application inconnue")
+    );
+}
+
 export default function MaturiteCloud() {
     const [maturiteData, setMaturiteData] = useState<IndicateurApplicationMaturite[]>([]);
     const [selectedApp, setSelectedApp] = useState<IndicateurApplicationMaturite | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const { state, dispatch } = useFilterContext();
-
-    const getLabel = (app: IndicateurApplicationMaturite) =>
-        app.applicationName ?? (app.applicationId ? `Application ${app.applicationId}` : "Application inconnue");
 
     useEffect(() => {
         async function loadMaturiteData() {
@@ -34,7 +38,7 @@ export default function MaturiteCloud() {
         loadMaturiteData();
     }, []);
 
-    const filteredData = maturiteData.filter(item => applyDevFilters(item, state));
+    const filteredData = (maturiteData || []).filter(item => applyDevFilters(item, state));
 
     return (
         <Fragment>

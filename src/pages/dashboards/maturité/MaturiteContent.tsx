@@ -84,10 +84,7 @@ function TrendArrow({ tendance }: Readonly<{ tendance: Tendance }>) {
     return <Icon sx={{ color, fontSize: 28 }} titleAccess={title} />;
 }
 
-function ClassementChip({
-    prefix,
-    classement
-}: Readonly<{ prefix: string; classement: Classement }>) {
+function ClassementChip({ prefix, classement }: Readonly<{ prefix: string; classement: Classement }>) {
     return (
         <Chip
             icon={classement.positive ? <CheckCircleIcon /> : <CancelIcon />}
@@ -135,11 +132,7 @@ function ScoreHeadline({
         >
             <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
                 <ClassementChip prefix={prefix} classement={classement} />
-                <Typography
-                    variant="h5"
-                    fontWeight={800}
-                    sx={{ fontVariantNumeric: "tabular-nums" }}
-                >
+                <Typography variant="h5" fontWeight={800} sx={{ fontVariantNumeric: "tabular-nums" }}>
                     {toPct(score)}
                 </Typography>
                 <TrendArrow tendance={tendance} />
@@ -149,11 +142,7 @@ function ScoreHeadline({
     );
 }
 
-function SubScore({
-    icon,
-    label,
-    score
-}: Readonly<{ icon: ReactNode; label: string; score: number }>) {
+function SubScore({ icon, label, score }: Readonly<{ icon: ReactNode; label: string; score: number }>) {
     return (
         <Stack spacing={1} alignItems="center">
             <Stack direction="row" spacing={0.5} alignItems="center">
@@ -264,11 +253,7 @@ export function MaturiteBlock({
                     label="Maturité technique"
                     score={m.scoreTechnique}
                 />
-                <SubScore
-                    icon={<GroupsIcon />}
-                    label="Maturité organisationnelle"
-                    score={m.scoreOrga}
-                />
+                <SubScore icon={<GroupsIcon />} label="Maturité organisationnelle" score={m.scoreOrga} />
             </Stack>
         </Stack>
     );
@@ -296,10 +281,9 @@ export function DisclaimerMaturity() {
             }}
         >
             <Typography variant="body2" sx={{ lineHeight: 1.5, pr: 1 }}>
-                Ces indicateurs sont basés sur un questionnaire auto-administré rempli par les
-                équipes de développement en février 2026. Ils peuvent donc être partiellement
-                obsolètes, ou biaisés par une éventuelle mauvaise compréhension de certaines
-                questions.
+                Ces indicateurs sont basés sur un questionnaire auto-administré rempli par les équipes de
+                développement en février 2026. Ils peuvent donc être partiellement obsolètes, ou biaisés
+                par une éventuelle mauvaise compréhension de certaines questions.
             </Typography>
 
             <WarningAmberRoundedIcon

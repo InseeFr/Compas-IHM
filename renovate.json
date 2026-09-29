@@ -1,16 +1,12 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "stabilityDays": 1,
-  "packageRules": [
-    {
-      "matchUpdateTypes": ["patch"],
-      "excludePackagePatterns": [
-        "^0\\."
-      ],
-      "automerge": true
-    }
-  ]
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended"],
+    "stabilityDays": 1,
+    "packageRules": [
+        {
+            "matchUpdateTypes": ["patch"],
+            "excludePackagePatterns": ["^0\\."],
+            "automerge": true
+        }
+    ]
 }
