@@ -12,9 +12,7 @@ const GRADE_A11Y_COLORS: Record<string, string> = {
     C: "#8bc34a",
     D: "#fbc02d",
     E: "#f57c00",
-    F: "#d32f2f",
-    G: "#d32f2f",
-    H: "#d32f2f"
+    F: "#d32f2f"
 };
 
 function gradeA11yColor(g: string | undefined) {
@@ -180,14 +178,12 @@ export function AccessibiliteGaugeChart({ data }: Readonly<A11yProps>) {
 
 // Légende des couleurs pour les notes A11y
 const A11Y_GRADE_LABELS: Record<string, string> = {
-    A: "Conforme (A)",
-    B: "Partiellement conforme (B)",
-    C: "Partiellement conforme (C)",
-    D: "Non conforme (D)",
-    E: "Non conforme (E)",
-    F: "Non conforme (F)",
-    G: "Non conforme (G)",
-    H: "Non conforme (H)"
+    A: "Accessible (A)",
+    B: "Partiellement accessible+ (B)",
+    C: "Partiellement accessible (C)",
+    D: "Non accessible (D)",
+    E: "Pas d’audit ou > 3ans (E)",
+    F: "Pas de déclaration ou > 3ans (F)"
 };
 
 function A11yGradeLegend() {
