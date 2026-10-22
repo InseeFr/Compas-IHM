@@ -39,11 +39,21 @@ export function useInitTendanceDates(
     useEffect(() => {
         if (isInitialized.current || validDates.length === 0) return;
 
-        const dateFin = validDates[validDates.length -2];
-        const dateDebut = validDates.length >= 2 ? validDates[validDates.length - 3] : dateFin;
+        // On veut la date principale = avant-dernière si elle existe,
+        // sinon la seule date disponible.
+        const dateFin =
+            validDates.length >= 2
+                ? validDates[validDates.length - 2]
+                : validDates[validDates.length - 1];
+
+        // La date secondaire = antépénultième si elle existe,
+        // sinon on retombe sur dateFin (comportement "une seule date").
+        const dateDebut =
+            validDates.length >= 3
+                ? validDates[validDates.length - 3]
+                : dateFin;
 
         dispatchTendance({ type: "GREEN_DATE", payload: { dateDebut, dateFin } });
         isInitialized.current = true;
     }, [validDates, dispatchTendance]);
 }
- 

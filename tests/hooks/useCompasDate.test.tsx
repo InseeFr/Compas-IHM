@@ -117,7 +117,7 @@ describe("useInitTendanceDates", () => {
         expect(dispatchTendance).toHaveBeenCalledTimes(1);
         expect(dispatchTendance).toHaveBeenCalledWith({
             type: "GREEN_DATE",
-            payload: { dateDebut: "20/02/2024", dateFin: "15/03/2024" }
+            payload: { dateDebut: "10/01/2024", dateFin: "20/02/2024" }
         });
     });
 
