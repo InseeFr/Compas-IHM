@@ -52,4 +52,4 @@ export function useInitTendanceDates(
         dispatchTendance({ type: "GREEN_DATE", payload: { dateDebut, dateFin } });
         isInitialized.current = true;
     }, [validDates, dispatchTendance]);
-}
+} 
