@@ -11,3 +11,4 @@ overrides:
   dompurify: 3.4.17
   seroval: 1.6.8
   follow-redirects: 1.16.2
+  source-map-js: 1.2.2
