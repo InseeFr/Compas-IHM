@@ -30,7 +30,9 @@ const VM_COLUMNS = {
     _ramSort: true,
     _consoSort: true,
     _asUsedSort: true,
-    _asAllocatedSort: true
+    _asAllocatedSort: true,
+    _rundeckBatchDureeSort: true,
+    _rundeckBatchNbExecutionSort: true
 };
 
 const KUBE_COLUMNS = {
@@ -65,7 +67,9 @@ export const GreenItTable = () => {
         _ramSort: false,
         _consoSort: false,
         _asUsedSort: false,
-        _asAllocatedSort: false
+        _asAllocatedSort: false,
+        _rundeckBatchDureeSort: false,
+        _rundeckBatchNbExecutionSort: false
     });
     const [infraMode, setInfraMode] = useState<"KUBE" | "VM">("KUBE");
 

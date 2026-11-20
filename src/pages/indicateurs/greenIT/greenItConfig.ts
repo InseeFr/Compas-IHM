@@ -25,7 +25,9 @@ import {
     PvcUsedCell,
     RamAlloueeCell,
     RamUsedCell,
-    S3UsedCell
+    S3UsedCell,
+    RundeckDureeCell,
+    RundeckNbExecutionCell
 } from "./GreenItCell";
 
 const firstNumberOrNull = (s: string | null | undefined): number | null => {
@@ -65,6 +67,11 @@ export const formatOrNR = (value: number | null | undefined) =>
 export const formatOrNRWithUnit = (value: number | null | undefined) =>
     value == null ? "NR" : formatNumberWithSpaces(value);
 
+const secondsToHours = (sec?: string): number | null => {
+    const v = firstNumberOrNull(sec);
+    return v == null ? null : Math.round(v / 3600);
+};
+
 /* =======================================================EXPORT CSV========================================================= */
 
 export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
@@ -100,13 +107,18 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
         GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE,
         GREENIT_HEADERS.STOCKAGE_ALLOUE_APPLISHARE_PROD,
         GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE,
-        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE_PROD
+        GREENIT_HEADERS.STOCKAGE_UTILISE_APPLISHARE_PROD,
+        GREENIT_HEADERS.DUREE_BATCHS,
+        GREENIT_HEADERS.DUREE_BATCHS_PROD,
+        GREENIT_HEADERS.NB_EXECUTIONS_BATCHS,
+        GREENIT_HEADERS.NB_EXECUTIONS_BATCHS_PROD
     ].map(escapeCsvValue);
 
     const filteredRows: MRT_Row<GreenITIndicateur>[] = table.getPrePaginationRowModel().rows;
 
     const buildCsvRow = (data: GreenITIndicateur): string => {
         const getValue = (value: string | undefined): string => value ?? "NR";
+        const getHours = (value: string | undefined): string => String(secondsToHours(value) ?? "NR");
 
         const baseFields = [data.applicationName, data.sndi, data.domaine, data.domaineFonc];
 
@@ -139,7 +151,11 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
             getValue(data.asAllocated),
             getValue(data.asAllocatedProd),
             getValue(data.asUsed),
-            getValue(data.asUsedProd)
+            getValue(data.asUsedProd),
+            getHours(data.rundeckBatchDuree),
+            getHours(data.rundeckBatchDureeProd),
+            getValue(data.rundeckBatchNbExecution),
+            getValue(data.rundeckBatchNbExecutionProd)
         ];
         return [...baseFields, ...variablesKube, ...variablesVM].map(value => `"${value}"`).join(",");
     };
@@ -149,15 +165,20 @@ export const onExport = (table: MRT_TableInstance<GreenITIndicateur>) => {
     handleExportCsv("green-it", table, csvData, headers);
 };
 
+/* =======================================================COLUMNS========================================================= */
+
 export const filteredViewMode = (
     viewMode: ViewMode,
     greenItData: GreenITIndicateur[]
 ): GreenITIndicateur[] => {
-    const pickNumeric = (globalVal?: string, prodVal?: string, hpVal?: string): number | null => {
-        if (viewMode === "global") return firstNumberOrNull(globalVal);
-        if (viewMode === "prod") return firstNumberOrNull(prodVal);
-        return firstNumberOrNull(hpVal);
+    const pickRaw = (globalVal?: string, prodVal?: string, hpVal?: string): string | undefined => {
+        if (viewMode === "global") return globalVal;
+        if (viewMode === "prod") return prodVal;
+        return hpVal;
     };
+
+    const pickNumeric = (globalVal?: string, prodVal?: string, hpVal?: string): number | null =>
+        firstNumberOrNull(pickRaw(globalVal, prodVal, hpVal));
 
     return greenItData.map(item => {
         // --- VM ---
@@ -171,6 +192,22 @@ export const filteredViewMode = (
         const diskUsed = pickNumeric(item.diskUsed, item.diskUsedProd, item.diskUsedHp);
         const asAllocated = pickNumeric(item.asAllocated, item.asAllocatedProd, item.asAllocatedHp);
         const asUsed = pickNumeric(item.asUsed, item.asUsedProd, item.asUsedHp);
+        const rundeckDuree = secondsToHours(
+            pickRaw(item.rundeckBatchDuree, item.rundeckBatchDureeProd, item.rundeckBatchDureeHp)
+        );
+        const rundeckDureeHist = secondsToHours(
+            pickRaw(item.rundeckBatchDureeHist, item.rundeckBatchDureeProdHist, item.rundeckBatchDureeHpHist)
+        );
+        const rundeckNbExec = pickNumeric(
+            item.rundeckBatchNbExecution,
+            item.rundeckBatchNbExecutionProd,
+            item.rundeckBatchNbExecutionHp
+        );
+        const rundeckNbExecHist = pickNumeric(
+            item.rundeckBatchNbExecutionHist,
+            item.rundeckBatchNbExecutionProdHist,
+            item.rundeckBatchNbExecutionHpHist
+        );
 
         // --- KUBE ---
         const cpuUsed = pickNumeric(item.cpuUsed, item.cpuUsedProd, item.cpuUsedHp);
@@ -182,12 +219,12 @@ export const filteredViewMode = (
         return {
             ...item,
             _conso: formatOrNR(conso),
-            _cpu: String(cpu),
+            _cpu: formatOrNR(cpu),
             _ram: formatOrNR(ram),
             _disk: formatOrNR(disk),
             _nbVm: formatOrNR(nbVm),
             _ramMaxi: formatOrNR(ramMaxi),
-            _cpuMaxi: String(cpuMaxi),
+            _cpuMaxi: formatOrNR(cpuMaxi),
             _diskUsed: formatOrNR(diskUsed),
             _asAllocated: formatOrNR(asAllocated),
             _asUsed: formatOrNR(asUsed),
@@ -211,7 +248,14 @@ export const filteredViewMode = (
             _ramUsedSort: ramUsed,
             _s3UsedSort: s3Used,
             _pvcUsedSort: pvcUsed,
-            _nbPodMaxiSort: nbPodMaxi
+            _nbPodMaxiSort: nbPodMaxi,
+
+            _rundeckBatchDuree: formatOrNR(rundeckDuree),
+            _rundeckBatchDureeSort: rundeckDuree,
+            _rundeckBatchDureeHist: rundeckDureeHist,
+            _rundeckBatchNbExecution: formatOrNR(rundeckNbExec),
+            _rundeckBatchNbExecutionSort: rundeckNbExec,
+            _rundeckBatchNbExecutionHist: rundeckNbExecHist
         };
     });
 };
@@ -369,7 +413,20 @@ export function formatIndicateur(
             asUsedHp: getValue(vmApp, "asUsedHp"),
             asUsedHpHist: getValue(vmApp, "asUsedHistHp"),
             asUsedProd: getValue(vmApp, "asUsedProd"),
-            asUsedProdHist: getValue(vmApp, "asUsedHistProd")
+            asUsedProdHist: getValue(vmApp, "asUsedHistProd"),
+
+            rundeckBatchDuree: getValue(vmApp, "rundeckBatchDuree"),
+            rundeckBatchDureeProd: getValue(vmApp, "rundeckBatchDureeProd"),
+            rundeckBatchDureeHp: getValue(vmApp, "rundeckBatchDureeHp"),
+            rundeckBatchDureeHist: getValue(vmApp, "rundeckBatchDureeHist"),
+            rundeckBatchDureeProdHist: getValue(vmApp, "rundeckBatchDureeHistProd"),
+            rundeckBatchDureeHpHist: getValue(vmApp, "rundeckBatchDureeHistHp"),
+            rundeckBatchNbExecution: getValue(vmApp, "rundeckBatchNbExecution"),
+            rundeckBatchNbExecutionProd: getValue(vmApp, "rundeckBatchNbExecutionProd"),
+            rundeckBatchNbExecutionHp: getValue(vmApp, "rundeckBatchNbExecutionHp"),
+            rundeckBatchNbExecutionHist: getValue(vmApp, "rundeckBatchNbExecutionHist"),
+            rundeckBatchNbExecutionProdHist: getValue(vmApp, "rundeckBatchNbExecutionHistProd"),
+            rundeckBatchNbExecutionHpHist: getValue(vmApp, "rundeckBatchNbExecutionHistHp")
         });
     }
 
@@ -488,6 +545,22 @@ export const columnsGreenIt = (view: ViewMode): MRT_ColumnDef<GreenITIndicateur>
             sortingFn: sortHelper,
             muiTableBodyCellProps: ({ cell, row }) =>
                 muiAriaCell({ title: "Stockage utilisé applishare (Go)", cell: cell, row: row })
+        },
+        {
+            header: GREENIT_HEADERS.DUREE_BATCHS,
+            accessorKey: "_rundeckBatchDureeSort",
+            Cell: ({ row }: MRT_RowData) => RundeckDureeCell({ row }, view),
+            sortingFn: sortHelper,
+            muiTableBodyCellProps: ({ cell, row }) =>
+                muiAriaCell({ title: GREENIT_HEADERS.DUREE_BATCHS, cell: cell, row: row })
+        },
+        {
+            header: GREENIT_HEADERS.NB_EXECUTIONS_BATCHS,
+            accessorKey: "_rundeckBatchNbExecutionSort",
+            Cell: ({ row }: MRT_RowData) => RundeckNbExecutionCell({ row }, view),
+            sortingFn: sortHelper,
+            muiTableBodyCellProps: ({ cell, row }) =>
+                muiAriaCell({ title: GREENIT_HEADERS.NB_EXECUTIONS_BATCHS, cell: cell, row: row })
         }
     ];
     return [...BASE_COLONNE<GreenITIndicateur>(), ...colonnes];

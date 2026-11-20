@@ -28,7 +28,7 @@ export const GreenItToggleButton = ({ viewMode, setViewMode }: IGreenItTogglePro
     );
 };
 
-const getViewMode = (view: ViewMode, global: string, prod: string, hp: string) => {
+const getViewMode = (view: ViewMode, global?: string, prod?: string, hp?: string) => {
     const prodValOrHp = view === "prod" ? prod : hp;
     const raw = view === "global" ? global : prodValOrHp;
     const val = Math.round(Number(raw));
@@ -322,6 +322,44 @@ export function AsUsedCell(
             content={
                 <div>
                     {displayOrNR(_asUsedSort)} {Icon && <Icon sx={{ color }} />}
+                </div>
+            }
+        />
+    );
+}
+
+export function RundeckDureeCell({ row }: Readonly<{ row: { original: GreenITIndicateur } }>,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _viewMode: ViewMode) {
+    const { _rundeckBatchDureeSort, _rundeckBatchDureeHist } = row.original;
+    const hist = _rundeckBatchDureeHist ?? "NR";
+    const { icon: Icon, color } = getTrendDisplay(_rundeckBatchDureeSort, hist);
+
+    return (
+        <ToolTipLayout
+            title={`Période précédente : ${displayOrNR(hist)}${hist === "NR" ? "" : " h"}`}
+            content={
+                <div>
+                    {displayOrNR(_rundeckBatchDureeSort)} {Icon && <Icon sx={{ color }} />}
+                </div>
+            }
+        />
+    );
+}
+
+export function RundeckNbExecutionCell({ row }: Readonly<{ row: { original: GreenITIndicateur } }>,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _viewMode: ViewMode) {
+    const { _rundeckBatchNbExecutionSort, _rundeckBatchNbExecutionHist } = row.original;
+    const hist = _rundeckBatchNbExecutionHist ?? "NR";
+    const { icon: Icon, color } = getTrendDisplay(_rundeckBatchNbExecutionSort, hist);
+
+    return (
+        <ToolTipLayout
+            title={`Période précédente : ${displayOrNR(hist)}`}
+            content={
+                <div>
+                    {displayOrNR(_rundeckBatchNbExecutionSort)} {Icon && <Icon sx={{ color }} />}
                 </div>
             }
         />

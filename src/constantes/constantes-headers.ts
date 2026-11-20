@@ -101,6 +101,8 @@ export const GREENIT_HEADERS = {
     RAM_MAXI: "RAM maxi (Go)",
     DISQUE_ALLOUE: "Stockage réservé VM (Go)",
     DISQUE_UTILISE_VM: "Stockage utilisé VM (Go)",
+    DUREE_BATCHS: "Durée des batchs (heure)",
+    NB_EXECUTIONS_BATCHS: "Nb exécutions des batchs",
     // Colonnes prod
     NB_MAXI_POD_PROD: "Nombre (maxi) de POD prod",
     STOCKAGE_UTILISE_KUBE_PROD: "Stockage utilisé Kube (Go) prod",
@@ -117,7 +119,9 @@ export const GREENIT_HEADERS = {
     RAM_MAXI_PROD: "RAM maxi prod (Go)",
     DISQUE_ALLOUE_PROD: "Stockage réservé VM (Go) prod",
     DISQUE_UTILISE_VM_PROD: "Stockage utilisé VM (Go) prod",
-    CONSO_GREENIT_PROD_BRUTE: "Conso GreenIT prod (Wh)"
+    CONSO_GREENIT_PROD_BRUTE: "Conso GreenIT prod (Wh)",
+    DUREE_BATCHS_PROD: "Durée des batchs (heure) prod",
+    NB_EXECUTIONS_BATCHS_PROD: "Nb exécutions des batchs prod"
 } as const;
 
 // ============================================================================

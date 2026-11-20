@@ -16,7 +16,9 @@ import {
     RamUsedCell,
     ConsoCell,
     AsAllocatedCell,
-    AsUsedCell
+    AsUsedCell,
+    RundeckDureeCell,
+    RundeckNbExecutionCell
 } from "pages/indicateurs/greenIT/GreenItCell";
 
 // --- Mocks -----------------------------------------------------------------
@@ -263,5 +265,82 @@ describe("AsUsedCell", () => {
         const row = { original: buildRow({ asUsedHpHist: "3" }) };
         render(AsUsedCell({ row }, "horsprod"));
         expect(screen.getByTestId("tooltip")).toHaveAttribute("title", expect.stringContaining("(3)"));
+    });
+});
+
+describe("RundeckDureeCell", () => {
+    it("affiche la durée courante et l'historique en heures dans le tooltip", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: 10, _rundeckBatchDureeHist: 5 }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByText("10")).toBeInTheDocument();
+        expect(screen.getByTestId("tooltip")).toHaveAttribute("title", "Période précédente : 5 h");
+    });
+
+    it("affiche une tendance à la baisse quand la durée courante est supérieure à l'historique", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: 10, _rundeckBatchDureeHist: 5 }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByTestId("icon-down")).toBeInTheDocument();
+    });
+
+    it("affiche une tendance à la hausse quand la durée courante est inférieure à l'historique", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: 2, _rundeckBatchDureeHist: 5 }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByTestId("icon-up")).toBeInTheDocument();
+    });
+
+    it("affiche une tendance stable quand les durées sont égales", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: 5, _rundeckBatchDureeHist: 5 }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByTestId("icon-flat")).toBeInTheDocument();
+    });
+
+    it("affiche NR sans unité ni tendance quand l'historique est absent", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: 10, _rundeckBatchDureeHist: null }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByTestId("tooltip")).toHaveAttribute("title", "Période précédente : NR");
+        expect(screen.queryByTestId(/^icon-/)).not.toBeInTheDocument();
+    });
+
+    it("affiche NR sans tendance quand la durée courante est absente", () => {
+        const row = { original: buildRow({ _rundeckBatchDureeSort: null, _rundeckBatchDureeHist: 5 }) };
+        render(RundeckDureeCell({ row }, "global"));
+        expect(screen.getByText("NR")).toBeInTheDocument();
+        expect(screen.queryByTestId(/^icon-/)).not.toBeInTheDocument();
+    });
+});
+
+describe("RundeckNbExecutionCell", () => {
+    it("affiche le nombre courant et l'historique dans le tooltip", () => {
+        const row = {
+            original: buildRow({ _rundeckBatchNbExecutionSort: 50, _rundeckBatchNbExecutionHist: 40 })
+        };
+        render(RundeckNbExecutionCell({ row }, "global"));
+        expect(screen.getByText("50")).toBeInTheDocument();
+        expect(screen.getByTestId("tooltip")).toHaveAttribute("title", "Période précédente : 40");
+    });
+
+    it("affiche une tendance à la baisse quand le nombre courant est supérieur à l'historique", () => {
+        const row = {
+            original: buildRow({ _rundeckBatchNbExecutionSort: 50, _rundeckBatchNbExecutionHist: 40 })
+        };
+        render(RundeckNbExecutionCell({ row }, "global"));
+        expect(screen.getByTestId("icon-down")).toBeInTheDocument();
+    });
+
+    it("affiche une tendance à la hausse quand le nombre courant est inférieur à l'historique", () => {
+        const row = {
+            original: buildRow({ _rundeckBatchNbExecutionSort: 30, _rundeckBatchNbExecutionHist: 40 })
+        };
+        render(RundeckNbExecutionCell({ row }, "global"));
+        expect(screen.getByTestId("icon-up")).toBeInTheDocument();
+    });
+
+    it("affiche NR sans tendance quand l'historique est absent", () => {
+        const row = {
+            original: buildRow({ _rundeckBatchNbExecutionSort: 50, _rundeckBatchNbExecutionHist: undefined })
+        };
+        render(RundeckNbExecutionCell({ row }, "global"));
+        expect(screen.getByTestId("tooltip")).toHaveAttribute("title", "Période précédente : NR");
+        expect(screen.queryByTestId(/^icon-/)).not.toBeInTheDocument();
     });
 });

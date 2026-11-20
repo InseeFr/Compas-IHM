@@ -15,7 +15,9 @@ const VM_KEYS = {
         "_ramMaxiSort",
         "_cpuMaxiSort",
         "_asUsedSort",
-        "_asAllocatedSort"
+        "_asAllocatedSort",
+        "_rundeckBatchDureeSort",
+        "_rundeckBatchNbExecutionSort"
     ],
     PROD: [
         "_nbVmProdSort",
@@ -25,7 +27,9 @@ const VM_KEYS = {
         "_ramMaxiProdSort",
         "_cpuMaxiProdSort",
         "_asUsedProdSort",
-        "_asAllocatedProdSort"
+        "_asAllocatedProdSort",
+        "_rundeckBatchDureeSort",
+        "_rundeckBatchNbExecutionSort"
     ],
     HORSPROD: [
         "_nbVmHorsProdSort",
@@ -35,7 +39,9 @@ const VM_KEYS = {
         "_ramMaxiHorsProdSort",
         "_cpuMaxiHorsProdSort",
         "_asUsedHordProdSort",
-        "_asAllocatedHorsProdSort"
+        "_asAllocatedHorsProdSort",
+        "_rundeckBatchDureeSort",
+        "_rundeckBatchNbExecutionSort"
     ]
 };
 

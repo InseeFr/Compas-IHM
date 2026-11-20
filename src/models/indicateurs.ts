@@ -214,6 +214,25 @@ export interface GreenITIndicateur {
     _s3UsedSort?: number | null;
     _pvcUsedSort?: number | null;
     _nbPodMaxiSort?: number | null;
+
+    rundeckBatchDuree?: string;
+    rundeckBatchDureeProd?: string;
+    rundeckBatchDureeHp?: string;
+    rundeckBatchDureeHist?: string;
+    rundeckBatchDureeProdHist?: string;
+    rundeckBatchDureeHpHist?: string;
+    rundeckBatchNbExecution?: string;
+    rundeckBatchNbExecutionProd?: string;
+    rundeckBatchNbExecutionHp?: string;
+    rundeckBatchNbExecutionHist?: string;
+    rundeckBatchNbExecutionProdHist?: string;
+    rundeckBatchNbExecutionHpHist?: string;
+    _rundeckBatchDuree?: string;
+    _rundeckBatchNbExecution?: string;
+    _rundeckBatchDureeSort?: number | null;
+    _rundeckBatchDureeHist?: number | null;
+    _rundeckBatchNbExecutionSort?: number | null;
+    _rundeckBatchNbExecutionHist?: number | null;
 }
 
 export interface SecuriteIndicateur {

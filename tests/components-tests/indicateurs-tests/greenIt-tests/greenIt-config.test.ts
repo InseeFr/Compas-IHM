@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { handleExportCsv } from "utils/exportCsv";
 import type { GreenITIndicateur } from "models/indicateurs";
+import { GREENIT_HEADERS } from "constantes/constantes-headers";
 import type { MRT_Cell, MRT_Row, MRT_TableInstance } from "material-react-table";
 import {
     formatIndicateur,
@@ -38,7 +39,15 @@ describe("GreenIT formatIndicateur - mode Vm", () => {
             lettreGreen: "A",
             gaspillageScore: "B",
             consoScore: "C",
-            impactScore: "D"
+            impactScore: "D",
+            rundeckBatchDuree: "7200",
+            rundeckBatchDureeHist: "3600",
+            rundeckBatchDureeProd: "5400",
+            rundeckBatchDureeHistProd: "1800",
+            rundeckBatchNbExecution: "12",
+            rundeckBatchNbExecutionHist: "9",
+            rundeckBatchNbExecutionProd: "7",
+            rundeckBatchNbExecutionHistProd: "4"
         }
     ];
 
@@ -86,6 +95,40 @@ describe("GreenIT formatIndicateur - mode Vm", () => {
                 diskUsed: "NR",
                 asAllocated: "NR",
                 asUsed: "NR"
+            })
+        );
+    });
+
+    it("mappe les champs batchs : valeur courante et historique sans inversion", () => {
+        const result = formatIndicateur([], mockVmData);
+
+        expect(result[0]).toEqual(
+            expect.objectContaining({
+                rundeckBatchDuree: "7200",
+                rundeckBatchDureeHist: "3600",
+                rundeckBatchDureeProd: "5400",
+                rundeckBatchDureeProdHist: "1800",
+                rundeckBatchDureeHp: "NR",
+                rundeckBatchDureeHpHist: "NR",
+                rundeckBatchNbExecution: "12",
+                rundeckBatchNbExecutionHist: "9",
+                rundeckBatchNbExecutionProd: "7",
+                rundeckBatchNbExecutionProdHist: "4",
+                rundeckBatchNbExecutionHp: "NR",
+                rundeckBatchNbExecutionHpHist: "NR"
+            })
+        );
+    });
+
+    it("renvoie NR pour les champs batchs absents de l'API", () => {
+        const result = formatIndicateur([], [{ applicationId: 2, applicationName: "App2" }] as any[]);
+
+        expect(result[0]).toEqual(
+            expect.objectContaining({
+                rundeckBatchDuree: "NR",
+                rundeckBatchDureeHist: "NR",
+                rundeckBatchNbExecution: "NR",
+                rundeckBatchNbExecutionHist: "NR"
             })
         );
     });
@@ -231,7 +274,11 @@ describe("Green IT - onExport", () => {
                             cpuAllocatedProd: "1800",
                             ramAllocatedProd: "2800",
                             diskAllocatedProd: "3800",
-                            consoProd: "900"
+                            consoProd: "900",
+                            rundeckBatchDuree: "7200",
+                            rundeckBatchDureeProd: "3600",
+                            rundeckBatchNbExecution: "12",
+                            rundeckBatchNbExecutionProd: "5"
                         }
                     },
                     {
@@ -253,7 +300,11 @@ describe("Green IT - onExport", () => {
                             cpuAllocatedProd: undefined,
                             ramAllocatedProd: undefined,
                             diskAllocatedProd: undefined,
-                            consoProd: undefined
+                            consoProd: undefined,
+                            rundeckBatchDuree: undefined,
+                            rundeckBatchDureeProd: undefined,
+                            rundeckBatchNbExecution: undefined,
+                            rundeckBatchNbExecutionProd: undefined
                         }
                     }
                 ]
@@ -264,15 +315,20 @@ describe("Green IT - onExport", () => {
 
         expect(handleExportCsv).toHaveBeenCalledTimes(1);
 
-        const [filename, , csvData] = vi.mocked(handleExportCsv).mock.calls[0];
+        const [filename, , csvData, headers] = vi.mocked(handleExportCsv).mock.calls[0];
 
         expect(filename).toBe("green-it");
         expect(Array.isArray(csvData)).toBe(true);
 
         expect(csvData).toEqual([
-        `"App1","S1","D1","DF1","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","10","8","4000","3800","NR","NR","2000","1800","3000","2800","1000","900","NR","NR","NR","NR"`,
-        `"App2","S2","D2","DF2","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR"`
-    ]); //
+            `"App1","S1","D1","DF1","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","10","8","4000","3800","NR","NR","2000","1800","3000","2800","1000","900","NR","NR","NR","NR","2","1","12","5"`,
+            `"App2","S2","D2","DF2","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR"`
+        ]);
+
+        expect(headers).toContain(`"${GREENIT_HEADERS.DUREE_BATCHS}"`);
+        expect(headers).toContain(`"${GREENIT_HEADERS.DUREE_BATCHS_PROD}"`);
+        expect(headers).toContain(`"${GREENIT_HEADERS.NB_EXECUTIONS_BATCHS}"`);
+        expect(headers).toContain(`"${GREENIT_HEADERS.NB_EXECUTIONS_BATCHS_PROD}"`);
     });
 });
 
@@ -328,6 +384,12 @@ describe("GreenIT - filteredViewMode", () => {
             asAllocated: "400",
             asAllocatedProd: "380",
             asAllocatedHp: "20",
+            rundeckBatchDuree: "36000",
+            rundeckBatchDureeProd: "28800",
+            rundeckBatchDureeHp: "999999",
+            rundeckBatchNbExecution: "50",
+            rundeckBatchNbExecutionProd: "30",
+            rundeckBatchNbExecutionHp: "999",
             lettreGreen: "A",
             gaspillage: "B",
             consoNormalized: "C",
@@ -413,6 +475,111 @@ describe("GreenIT - filteredViewMode", () => {
         expect(result[0]._s3UsedSort).not.toBeNull();
         expect(result[0]._pvcUsedSort).not.toBeNull();
         expect(result[0]._nbPodMaxiSort).not.toBeNull();
+    });
+});
+
+describe("GreenIT - filteredViewMode - batchs Rundeck", () => {
+    const base = {
+        applicationId: 1,
+        applicationName: "App1",
+        sndi: "S1",
+        domaine: "D1",
+        domaineFonc: "DF1",
+        rundeckBatchDuree: "36000",
+        rundeckBatchDureeProd: "28800",
+        rundeckBatchDureeHp: "7200",
+        rundeckBatchDureeHist: "18000",
+        rundeckBatchDureeProdHist: "14400",
+        rundeckBatchDureeHpHist: "3600",
+        rundeckBatchNbExecution: "50",
+        rundeckBatchNbExecutionProd: "30",
+        rundeckBatchNbExecutionHp: "20",
+        rundeckBatchNbExecutionHist: "40",
+        rundeckBatchNbExecutionProdHist: "25",
+        rundeckBatchNbExecutionHpHist: "15"
+    } as GreenITIndicateur;
+
+    it("convertit la durée en heures en mode global", () => {
+        const result = filteredViewMode("global", [base]);
+
+        expect(result[0]._rundeckBatchDureeSort).toBe(10);
+        expect(result[0]._rundeckBatchDuree).toBe("10");
+        expect(result[0]._rundeckBatchNbExecutionSort).toBe(50);
+        expect(result[0]._rundeckBatchNbExecution).toBe("50");
+    });
+
+    it("convertit la durée en heures en mode prod", () => {
+        const result = filteredViewMode("prod", [base]);
+
+        expect(result[0]._rundeckBatchDureeSort).toBe(8);
+        expect(result[0]._rundeckBatchNbExecutionSort).toBe(30);
+    });
+
+    it("lit directement les champs Hp en mode horsprod (plus de diff global - prod)", () => {
+        const result = filteredViewMode("horsprod", [
+            { ...base, rundeckBatchDureeHp: "999999", rundeckBatchNbExecutionHp: "999" } as GreenITIndicateur
+        ]);
+
+        // 999999 s = 277,77 h -> 278 ; une différence global - prod aurait donné 2 h et 20
+        expect(result[0]._rundeckBatchDureeSort).toBe(278);
+        expect(result[0]._rundeckBatchNbExecutionSort).toBe(999);
+    });
+
+    it("renvoie NR en hors-prod quand les champs Hp sont absents", () => {
+        const result = filteredViewMode("horsprod", [
+            {
+                ...base,
+                rundeckBatchDureeHp: "NR",
+                rundeckBatchNbExecutionHp: "NR"
+            } as GreenITIndicateur
+        ]);
+
+        expect(result[0]._rundeckBatchDureeSort).toBeNull();
+        expect(result[0]._rundeckBatchDuree).toBe("NR");
+        expect(result[0]._rundeckBatchNbExecutionSort).toBeNull();
+        expect(result[0]._rundeckBatchNbExecution).toBe("NR");
+    });
+
+    it("renvoie NR quand la valeur de la vue est absente", () => {
+        const result = filteredViewMode("global", [
+            { ...base, rundeckBatchDuree: undefined } as GreenITIndicateur
+        ]);
+
+        expect(result[0]._rundeckBatchDureeSort).toBeNull();
+        expect(result[0]._rundeckBatchDuree).toBe("NR");
+    });
+
+    it("arrondit la durée à l'heure la plus proche", () => {
+        const result = filteredViewMode("global", [
+            { ...base, rundeckBatchDuree: "76" } as GreenITIndicateur,
+            { ...base, applicationId: 2, rundeckBatchDuree: "5400" } as GreenITIndicateur
+        ]);
+
+        expect(result[0]._rundeckBatchDureeSort).toBe(0);
+        expect(result[1]._rundeckBatchDureeSort).toBe(2);
+    });
+
+    it.each([
+        ["global", 5, 40],
+        ["prod", 4, 25],
+        ["horsprod", 1, 15]
+    ] as const)(
+        "calcule l'historique selon la vue (%s), durée convertie en heures",
+        (view, dureeHist, nbExecHist) => {
+            const result = filteredViewMode(view, [base]);
+
+            expect(result[0]._rundeckBatchDureeHist).toBe(dureeHist);
+            expect(result[0]._rundeckBatchNbExecutionHist).toBe(nbExecHist);
+        }
+    );
+
+    it("renvoie null pour l'historique quand il est absent", () => {
+        const result = filteredViewMode("global", [
+            { ...base, rundeckBatchDureeHist: "NR", rundeckBatchNbExecutionHist: undefined } as GreenITIndicateur
+        ]);
+
+        expect(result[0]._rundeckBatchDureeHist).toBeNull();
+        expect(result[0]._rundeckBatchNbExecutionHist).toBeNull();
     });
 });
 
@@ -515,5 +682,19 @@ describe("Colonnes Accessibilité", () => {
     it("doit générer un aria-label Nombre de POD", () => {
         const props = getProps("_nbPodMaxiSort", "20");
         expect(props!["aria-label"]).toBe(generateAriaLabelCell("Nombre (maxi) de POD", "App1", "20"));
+    });
+
+    it("doit générer un aria-label Durée des batchs", () => {
+        const props = getProps("_rundeckBatchDureeSort", "10");
+        expect(props!["aria-label"]).toBe(
+            generateAriaLabelCell("Durée des batchs (heure)", "App1", "10")
+        );
+    });
+
+    it("doit générer un aria-label Nb exécutions des batchs", () => {
+        const props = getProps("_rundeckBatchNbExecutionSort", "50");
+        expect(props!["aria-label"]).toBe(
+            generateAriaLabelCell("Nb exécutions des batchs", "App1", "50")
+        );
     });
 });
