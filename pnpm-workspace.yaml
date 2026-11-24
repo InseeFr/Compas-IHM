@@ -1,4 +1,6 @@
 allowBuilds:
+  '@axa-fr/oidc-client': false
+  '@axa-fr/react-oidc': false
   '@scarf/scarf': false
   core-js: false
   esbuild: true
