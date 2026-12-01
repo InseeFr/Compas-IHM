@@ -3,11 +3,11 @@ import {
     getModules,
     listerModulesA11y,
     type IndicateursModuleA11Y,
-    type InfosSaisiesA11yToSaveDTO,
+    type InfosSaisiesA11yToSaveDto,
     type Module
 } from "todos-api/client.gen";
 
-export type A11yFormValues = Omit<InfosSaisiesA11yToSaveDTO, "idModule"> & {
+export type A11yFormValues = Omit<InfosSaisiesA11yToSaveDto, "idModule"> & {
     idsModule: number[];
 };
 

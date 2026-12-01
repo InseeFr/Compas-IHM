@@ -141,12 +141,15 @@ export const METEO_HEADERS = {
 export const ACCESSIBILITE_HEADERS = {
     ...BASE_HEADERS,
     LETTRE_ACCESSIBILITE: "Notation Évaluation",
-    SCORE_ACCESSIBILITE: "Score accessibilité",
+    SCORE_ACCESSIBILITE: "Taux de Conformité",
     DATE_DECLARATION: "Date de déclaration",
     TYPE_AUDIT: "Type d'audit",
     DATE_AUDIT: "Date d'audit",
     ISSUE_SONAR: "Accessibilté Sonar",
-    NBR_ISSUE_SONAR: "Nombre d'issue Sonar"
+    NBR_ISSUE_SONAR: "Nombre d'issue Sonar",
+    DATE_SAISIE: "Date de saisie",
+    ADRESSE_DECLARATION: "Adresse de déclaration",
+    ADRESSE_RAPPORT_AUDIT: "Adresse de rapport d'audit"
 } as const;
 
 // ============================================================

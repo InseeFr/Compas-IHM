@@ -18,7 +18,7 @@ export default function Footer({ darkmode, accessibility }: Readonly<FooterProps
             const data: TagsView = await getTags();
             setTags(data);
         }
-        Tags();
+        void Tags();
     }, []);
 
     const getAccessibilityConfig = (isDarkMode: boolean) => {
@@ -83,9 +83,12 @@ export default function Footer({ darkmode, accessibility }: Readonly<FooterProps
         <footer id="pied-de-page" className={darkmode ? "dark-mode" : "light-mode"} role="contentinfo">
             <Box className="footer-box">
                 <output className="footer-box-access" aria-live="polite">
-                    <Typography variant="body2" component="span" className="footer-typo-label">
-                        Accessibilité :
-                    </Typography>
+                    <Link to={"/declaration-accessibilite"}>
+                        <Typography variant="body2" component="span" className="footer-typo-label">
+                            Accessibilité :
+                        </Typography>
+                    </Link>
+
                     <Box
                         className="footer-box-access-icon"
                         style={{ "--main-color": config.color } as React.CSSProperties}

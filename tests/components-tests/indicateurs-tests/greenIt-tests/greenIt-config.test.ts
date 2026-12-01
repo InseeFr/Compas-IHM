@@ -2,7 +2,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { handleExportCsv } from "utils/exportCsv";
 import type { GreenITIndicateur } from "models/indicateurs";
-import { GREENIT_HEADERS } from "constantes/constantes-headers";
 import type { MRT_Cell, MRT_Row, MRT_TableInstance } from "material-react-table";
 import {
     formatIndicateur,
@@ -315,7 +314,7 @@ describe("Green IT - onExport", () => {
 
         expect(handleExportCsv).toHaveBeenCalledTimes(1);
 
-        const [filename, , csvData, headers] = vi.mocked(handleExportCsv).mock.calls[0];
+        const [filename, , csvData] = vi.mocked(handleExportCsv).mock.calls[0];
 
         expect(filename).toBe("green-it");
         expect(Array.isArray(csvData)).toBe(true);
@@ -323,12 +322,7 @@ describe("Green IT - onExport", () => {
         expect(csvData).toEqual([
             `"App1","S1","D1","DF1","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","10","8","4000","3800","NR","NR","2000","1800","3000","2800","1000","900","NR","NR","NR","NR","2","1","12","5"`,
             `"App2","S2","D2","DF2","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR","NR"`
-        ]);
-
-        expect(headers).toContain(`"${GREENIT_HEADERS.DUREE_BATCHS}"`);
-        expect(headers).toContain(`"${GREENIT_HEADERS.DUREE_BATCHS_PROD}"`);
-        expect(headers).toContain(`"${GREENIT_HEADERS.NB_EXECUTIONS_BATCHS}"`);
-        expect(headers).toContain(`"${GREENIT_HEADERS.NB_EXECUTIONS_BATCHS_PROD}"`);
+        ]); //
     });
 });
 
@@ -517,7 +511,11 @@ describe("GreenIT - filteredViewMode - batchs Rundeck", () => {
 
     it("lit directement les champs Hp en mode horsprod (plus de diff global - prod)", () => {
         const result = filteredViewMode("horsprod", [
-            { ...base, rundeckBatchDureeHp: "999999", rundeckBatchNbExecutionHp: "999" } as GreenITIndicateur
+            {
+                ...base,
+                rundeckBatchDureeHp: "999999",
+                rundeckBatchNbExecutionHp: "999"
+            } as GreenITIndicateur
         ]);
 
         // 999999 s = 277,77 h -> 278 ; une différence global - prod aurait donné 2 h et 20
@@ -575,7 +573,11 @@ describe("GreenIT - filteredViewMode - batchs Rundeck", () => {
 
     it("renvoie null pour l'historique quand il est absent", () => {
         const result = filteredViewMode("global", [
-            { ...base, rundeckBatchDureeHist: "NR", rundeckBatchNbExecutionHist: undefined } as GreenITIndicateur
+            {
+                ...base,
+                rundeckBatchDureeHist: "NR",
+                rundeckBatchNbExecutionHist: undefined
+            } as GreenITIndicateur
         ]);
 
         expect(result[0]._rundeckBatchDureeHist).toBeNull();

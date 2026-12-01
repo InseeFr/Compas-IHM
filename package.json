@@ -63,7 +63,7 @@
         "globals": "^17.0.0",
         "js-yaml": "4.3.2",
         "jsdom": "29.1.1",
-        "minimatch": "^10.2.5",
+        "minimatch": "11.0.1",
         "orval": "8.40.0",
         "prettier": "3.9.9",
         "tsx": "4.23.15",

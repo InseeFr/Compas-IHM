@@ -6,10 +6,11 @@ import * as child_process from "node:child_process";
 import type { defineConfig } from "orval";
 import type { Param0 } from "tsafe";
 import https from "node:https";
+import http from "node:http";
 
 const projectDirPath = process.cwd();
 
-(async () => {
+await (async () => {
     const todosApiUrl = (() => {
         const line = fs
             .readFileSync(pathJoin(projectDirPath, ".env"))
@@ -36,11 +37,15 @@ const projectDirPath = process.cwd();
         rejectUnauthorized: false
     });
 
+    const httpAgent = new http.Agent({
+        keepAlive: true
+    });
+
+    const agent = todosApiUrl.startsWith("http:") ? httpAgent : httpsAgent;
+
     fs.writeFileSync(
         todosOpenApiJsonFilePath,
-        await fetch(`${todosApiUrl}/v3/api-docs`, { agent: httpsAgent }).then(response =>
-            response.text()
-        )
+        await fetch(`${todosApiUrl}/v3/api-docs`, { agent }).then(response => response.text())
     );
 
     const orvalConfigFilePath = pathJoin(cacheDirPath, "orval.config.ts");

@@ -270,17 +270,20 @@ export interface A11yIndicateur {
     sndi: string;
     domaine: string;
     domaineFonc: string;
+    dateSaisie: string;
     notation?: string;
     lettreIssueAccessibilite?: string;
     nbIssueAccessibilite?: string;
     declaration?: {
         hasDeclaration: boolean;
         dateDeclaration: string;
+        adresseDeclaration?: string;
     };
     audit: {
         score: string;
         auditType: string;
         dateAudit: string;
+        adresseRapportAudit?: string;
     };
 }
 

@@ -92,7 +92,13 @@ vi.mock("pages/saisies/a11y/a11yCell", () => ({
     RenderDateDeclaration: vi.fn((field: any) => (
         <input {...field.field} type="date" data-testid="date-declaration" />
     )),
+    RenderAdresseDeclaration: vi.fn((field: any) => (
+        <input {...field.field} type="text" data-testid="adresse-declaration" />
+    )),
     RenderTypeAudit: vi.fn((field: any) => <select {...field.field} data-testid="type-audit-select" />),
+    RenderAdresseRapportAudit: vi.fn((field: any) => (
+        <input {...field.field} type="text" data-testid="adresse-rapport-audit" />
+    )),
     RenderScoreAudit: vi.fn((field: any) => (
         <input {...field.field} type="number" data-testid="score-audit" />
     )),
@@ -164,21 +170,20 @@ describe("A11yForm", () => {
 
     // ── 3. Affichage conditionnel de la date de déclaration ───────────────────
 
-    it("affiche le champ date de déclaration quand la déclaration est cochée", async () => {
+    it("affiche les champs de déclaration quand la déclaration est cochée", async () => {
         const user = userEvent.setup();
         render(<A11yForm />);
 
-        // Pas de waitFor sur getModules1 : il n'est pas appelé directement
-        // dans ce contexte de test (il est encapsulé dans useQueryForm mocké).
         const declarationCheckbox = screen.getByTestId("declaration-checkbox");
         await user.click(declarationCheckbox);
 
         await waitFor(() => {
             expect(screen.getByTestId("date-declaration")).toBeInTheDocument();
+            expect(screen.getByTestId("adresse-declaration")).toBeInTheDocument();
         });
     });
 
-    it("masque le champ date de déclaration quand la déclaration est décochée", async () => {
+    it("masque les champs de déclaration quand la déclaration est décochée", async () => {
         const user = userEvent.setup();
         render(<A11yForm />);
 
@@ -189,7 +194,10 @@ describe("A11yForm", () => {
         await waitFor(() => expect(screen.getByTestId("date-declaration")).toBeInTheDocument());
 
         await user.click(declarationCheckbox);
-        await waitFor(() => expect(screen.queryByTestId("date-declaration")).not.toBeInTheDocument());
+        await waitFor(() => {
+            expect(screen.queryByTestId("date-declaration")).not.toBeInTheDocument();
+            expect(screen.queryByTestId("adresse-declaration")).not.toBeInTheDocument();
+        });
     });
 
     // ── 4. Réinitialisation du formulaire ─────────────────────────────────────

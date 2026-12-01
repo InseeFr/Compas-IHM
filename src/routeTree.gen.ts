@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PageNameRouteImport } from './routes/$pageName'
+import { Route as DeclarationAccessibiliteRouteImport } from './routes/declaration-accessibilite'
 import { Route as PlanDuSiteRouteImport } from './routes/plan-du-site'
 import { Route as DashboardAccessibiliteRouteImport } from './routes/dashboard/accessibilite'
 import { Route as DashboardDevopsRouteImport } from './routes/dashboard/devops'
@@ -43,6 +44,12 @@ const PageNameRoute = PageNameRouteImport.update({
   path: '/$pageName',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeclarationAccessibiliteRoute =
+  DeclarationAccessibiliteRouteImport.update({
+    id: '/declaration-accessibilite',
+    path: '/declaration-accessibilite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlanDuSiteRoute = PlanDuSiteRouteImport.update({
   id: '/plan-du-site',
   path: '/plan-du-site',
@@ -156,6 +163,7 @@ const SaisieStrategiecloudRoute = SaisieStrategiecloudRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$pageName': typeof PageNameRoute
+  '/declaration-accessibilite': typeof DeclarationAccessibiliteRoute
   '/plan-du-site': typeof PlanDuSiteRoute
   '/dashboard/accessibilite': typeof DashboardAccessibiliteRoute
   '/dashboard/devops': typeof DashboardDevopsRoute
@@ -181,6 +189,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$pageName': typeof PageNameRoute
+  '/declaration-accessibilite': typeof DeclarationAccessibiliteRoute
   '/plan-du-site': typeof PlanDuSiteRoute
   '/dashboard/accessibilite': typeof DashboardAccessibiliteRoute
   '/dashboard/devops': typeof DashboardDevopsRoute
@@ -207,6 +216,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$pageName': typeof PageNameRoute
+  '/declaration-accessibilite': typeof DeclarationAccessibiliteRoute
   '/plan-du-site': typeof PlanDuSiteRoute
   '/dashboard/accessibilite': typeof DashboardAccessibiliteRoute
   '/dashboard/devops': typeof DashboardDevopsRoute
@@ -234,6 +244,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$pageName'
+    | '/declaration-accessibilite'
     | '/plan-du-site'
     | '/dashboard/accessibilite'
     | '/dashboard/devops'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$pageName'
+    | '/declaration-accessibilite'
     | '/plan-du-site'
     | '/dashboard/accessibilite'
     | '/dashboard/devops'
@@ -284,6 +296,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$pageName'
+    | '/declaration-accessibilite'
     | '/plan-du-site'
     | '/dashboard/accessibilite'
     | '/dashboard/devops'
@@ -310,6 +323,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PageNameRoute: typeof PageNameRoute
+  DeclarationAccessibiliteRoute: typeof DeclarationAccessibiliteRoute
   PlanDuSiteRoute: typeof PlanDuSiteRoute
   DashboardAccessibiliteRoute: typeof DashboardAccessibiliteRoute
   DashboardDevopsRoute: typeof DashboardDevopsRoute
@@ -347,6 +361,13 @@ declare module '@tanstack/react-router' {
       path: '/$pageName'
       fullPath: '/$pageName'
       preLoaderRoute: typeof PageNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/declaration-accessibilite': {
+      id: '/declaration-accessibilite'
+      path: '/declaration-accessibilite'
+      fullPath: '/declaration-accessibilite'
+      preLoaderRoute: typeof DeclarationAccessibiliteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plan-du-site': {
@@ -502,6 +523,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PageNameRoute: PageNameRoute,
+  DeclarationAccessibiliteRoute: DeclarationAccessibiliteRoute,
   PlanDuSiteRoute: PlanDuSiteRoute,
   DashboardAccessibiliteRoute: DashboardAccessibiliteRoute,
   DashboardDevopsRoute: DashboardDevopsRoute,

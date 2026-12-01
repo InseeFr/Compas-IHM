@@ -1,7 +1,9 @@
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
-import { majInfosSaisiesA11Y, type InfosSaisiesA11yToSaveDTO } from "todos-api/client.gen";
+import { majInfosSaisiesA11Y, type InfosSaisiesA11yToSaveDto } from "todos-api/client.gen";
 import { FormPageLayout } from "components/formsPageLayout/FormPageLayout";
 import {
+    RenderAdresseDeclaration,
+    RenderAdresseRapportAudit,
     RenderDateAudit,
     RenderDateDeclaration,
     RenderDeclaration,
@@ -36,7 +38,7 @@ export default function A11yForm() {
         isDeclaration: false,
         dateMajInfosSaisies: new Date().toLocaleDateString("fr-CA"),
         idIndicateurTypeAudit: DEFAULT_TYPE_AUDIT,
-        scoreAudit: 0,
+        scoreAudit: undefined,
         dateAudit: undefined,
         dateDeclaration: undefined
     };
@@ -58,7 +60,7 @@ export default function A11yForm() {
     const save: SubmitHandler<A11yFormValues> = async data => {
         try {
             for (const idModule of data.idsModule) {
-                const payload: InfosSaisiesA11yToSaveDTO = {
+                const payload: InfosSaisiesA11yToSaveDto = {
                     ...data,
                     idModule
                 };
@@ -86,6 +88,10 @@ export default function A11yForm() {
                         required={true}
                         control={control}
                         name="idsModule"
+                        rules={{
+                            validate: value =>
+                                (value?.length ?? 0) > 0 || "Sélectionnez au moins un module"
+                        }}
                         render={fieldProps => (
                             <RenderModuleSelections {...fieldProps} modules={filteredData} />
                         )}
@@ -99,14 +105,26 @@ export default function A11yForm() {
                         render={field => RenderDeclaration(field)}
                     />
                     {watchedDeclaration && (
-                        <FormPageLayout
-                            title="Date de déclaration"
-                            label="Date de déclaration"
-                            required={true}
-                            control={control}
-                            name="dateDeclaration"
-                            render={field => RenderDateDeclaration(field)}
-                        />
+                        <>
+                            <FormPageLayout
+                                title="Date de déclaration"
+                                label="Date de déclaration"
+                                required={true}
+                                control={control}
+                                name="dateDeclaration"
+                                rules={{ required: "La date de déclaration est obligatoire" }}
+                                render={field => RenderDateDeclaration(field)}
+                            />
+
+                            <FormPageLayout
+                                title="Adresse page de déclaration"
+                                label="Adresse déclaration"
+                                required={false}
+                                control={control}
+                                name="adresseDeclaration"
+                                render={field => RenderAdresseDeclaration(field)}
+                            />
+                        </>
                     )}
 
                     <FormPageLayout
@@ -120,11 +138,21 @@ export default function A11yForm() {
                     {TYPES_AUDIT.includes(watchedTypeAudit ?? DEFAULT_TYPE_AUDIT) && (
                         <>
                             <FormPageLayout
-                                title="Détails de l'audit"
+                                title="Adresse du rapport d'audit"
+                                label="Adresse du rapport d'audit"
+                                required={false}
+                                control={control}
+                                name="adresseRapportAudit"
+                                render={field => RenderAdresseRapportAudit(field)}
+                            />
+
+                            <FormPageLayout
+                                title="Taux de conformité"
                                 label="Score"
                                 required={true}
                                 control={control}
                                 name="scoreAudit"
+                                rules={{ required: "Le score de l'audit est obligatoire" }}
                                 render={scoreField => RenderScoreAudit(scoreField)}
                             />
 
@@ -134,6 +162,7 @@ export default function A11yForm() {
                                 required={true}
                                 control={control}
                                 name="dateAudit"
+                                rules={{ required: "La date de l'audit est obligatoire" }}
                                 render={dateField => RenderDateAudit(dateField)}
                             />
                         </>

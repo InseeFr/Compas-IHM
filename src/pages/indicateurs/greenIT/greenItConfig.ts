@@ -196,7 +196,11 @@ export const filteredViewMode = (
             pickRaw(item.rundeckBatchDuree, item.rundeckBatchDureeProd, item.rundeckBatchDureeHp)
         );
         const rundeckDureeHist = secondsToHours(
-            pickRaw(item.rundeckBatchDureeHist, item.rundeckBatchDureeProdHist, item.rundeckBatchDureeHpHist)
+            pickRaw(
+                item.rundeckBatchDureeHist,
+                item.rundeckBatchDureeProdHist,
+                item.rundeckBatchDureeHpHist
+            )
         );
         const rundeckNbExec = pickNumeric(
             item.rundeckBatchNbExecution,

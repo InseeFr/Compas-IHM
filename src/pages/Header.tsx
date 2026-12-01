@@ -12,49 +12,49 @@ import { Link } from "@tanstack/react-router";
 import "styles/header.css";
 
 interface HeaderProps {
-  darkMode: boolean;
-  toggleDarkMode: () => void;
+    darkMode: boolean;
+    toggleDarkMode: () => void;
 }
 
 export default function Header({ darkMode, toggleDarkMode }: Readonly<HeaderProps>) {
-  return (
-    <header data-testid="header" role="banner">
-      <AppBar className={`header-container ${darkMode ? "dark-mode" : "light-mode"}`}>
-        <Toolbar className="header-toolbar" id="navigation">
-          <Box className="left-section">
-            <img
-              src={darkMode ? LogoInseeDark : LogoInseeLight}
-              alt="INSEE Mesurer pour comprendre"
-              className="logo-insee"
-              data-testid="header-logo"
-            />
-            <Link to="/" className="logo-container" aria-label="Retour à l'accueil COMPAS">
-              <Typography
-                className="title-compas"
-                data-testid="header-title"
-                component="span"
-              >
-                COMPAS
-              </Typography>
-            </Link>
-            <NavBarLayout darkMode={darkMode} />
-          </Box>
-          <IconButton
-            onClick={toggleDarkMode}
-            color="inherit"
-            aria-label="Bouton mode sombre"
-            title="Bouton mode sombre"
-            className="toggle-button"
-            data-testid="toggle-darkmode"
-          >
-            {darkMode ? (
-              <Brightness7Icon className="toggle-icon" />
-            ) : (
-              <Brightness4Icon className="toggle-icon" />
-            )}
-          </IconButton>
-        </Toolbar>
-      </AppBar>
-    </header>
-  );
+    return (
+        <header data-testid="header" role="banner">
+            <AppBar className={`header-container ${darkMode ? "dark-mode" : "light-mode"}`}>
+                <Toolbar className="header-toolbar" id="navigation">
+                    <Box className="left-section">
+                        <img
+                            src={darkMode ? LogoInseeDark : LogoInseeLight}
+                            alt="INSEE Mesurer pour comprendre"
+                            className="logo-insee"
+                            data-testid="header-logo"
+                        />
+                        <Link to="/" className="logo-container" aria-label="Retour à l'accueil COMPAS">
+                            <Typography
+                                className="title-compas"
+                                data-testid="header-title"
+                                component="span"
+                            >
+                                COMPAS
+                            </Typography>
+                        </Link>
+                        <NavBarLayout darkMode={darkMode} />
+                    </Box>
+                    <IconButton
+                        onClick={toggleDarkMode}
+                        color="inherit"
+                        aria-label="Bouton mode sombre"
+                        title="Bouton mode sombre"
+                        className="toggle-button"
+                        data-testid="toggle-darkmode"
+                    >
+                        {darkMode ? (
+                            <Brightness7Icon className="toggle-icon" />
+                        ) : (
+                            <Brightness4Icon className="toggle-icon" />
+                        )}
+                    </IconButton>
+                </Toolbar>
+            </AppBar>
+        </header>
+    );
 }

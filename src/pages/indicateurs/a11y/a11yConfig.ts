@@ -19,12 +19,16 @@ export const OnExport = (table: MRT_TableInstance<A11yIndicateur>) => {
         ACCESSIBILITE_HEADERS.TYPE_AUDIT,
         ACCESSIBILITE_HEADERS.DATE_AUDIT,
         ACCESSIBILITE_HEADERS.ISSUE_SONAR,
-        ACCESSIBILITE_HEADERS.NBR_ISSUE_SONAR
+        ACCESSIBILITE_HEADERS.NBR_ISSUE_SONAR,
+        ACCESSIBILITE_HEADERS.DATE_SAISIE,
+        ACCESSIBILITE_HEADERS.ADRESSE_DECLARATION,
+        ACCESSIBILITE_HEADERS.ADRESSE_RAPPORT_AUDIT
     ].map(escapeCsvValue);
 
     const filteredRows: MRT_Row<A11yIndicateur>[] = flattenRows(table.getExpandedRowModel().rows);
 
     const csvData: string[] = filteredRows.map(row => {
+        console.log(row.original.modName === "A-Régie" ? row.original.audit.score : "non");
         return [
             `"${row.original.modName}"`,
             `"${row.original.sndi}"`,
@@ -35,7 +39,10 @@ export const OnExport = (table: MRT_TableInstance<A11yIndicateur>) => {
             `"${row.original.audit.auditType ?? "NR"}"`,
             `"${row.original.audit.dateAudit ?? "NR"}"`,
             `"${row.original.lettreIssueAccessibilite ?? "NR"}"`,
-            `"${row.original.nbIssueAccessibilite ?? "NR"}"`
+            `"${row.original.nbIssueAccessibilite ?? "NR"}"`,
+            `"${row.original.dateSaisie ?? "NR"}"`,
+            `"${row.original.declaration?.adresseDeclaration ?? "NR"}"`,
+            `"${row.original.audit.adresseRapportAudit ?? "NR"}"`
         ].join(",");
     });
 
@@ -116,8 +123,8 @@ export const columnsTable = (): MRT_ColumnDef<A11yIndicateur>[] => {
     return [...BASE_COLONNE_A11Y<A11yIndicateur>(), ...colonnes];
 };
 
-const ValueOrDefault = (value?: string | number): string => {
-    return value ? String(value) : "NR";
+const ValueOrDefault = (value?: string | number | null): string => {
+    return value !== undefined && value !== null && value !== "" ? String(value) : "NR";
 };
 
 export function formatIndicateur(item: IndicateursModuleA11Y, module?: Module): A11yIndicateur {
@@ -128,20 +135,25 @@ export function formatIndicateur(item: IndicateursModuleA11Y, module?: Module): 
         domaine: ValueOrDefault(item.domaineSndi),
         domaineFonc: ValueOrDefault(module?.domaineFonctionnel),
         notation: item.notation,
+        dateSaisie: ValueOrDefault(item.dateMajInfosSaisie),
         lettreIssueAccessibilite: item.lettreIssueAccessibilite,
-        nbIssueAccessibilite: item.nbIssueAccessibilite
-            ? item.nbIssueAccessibilite.replace(/\.00$/, "")
-            : undefined,
+        nbIssueAccessibilite:
+            item.nbIssueAccessibilite !== undefined && item.nbIssueAccessibilite !== null
+                ? String(item.nbIssueAccessibilite).replace(/\.00$/, "")
+                : undefined,
+
         declaration: item.isDeclaration
             ? {
                   hasDeclaration: item.isDeclaration,
-                  dateDeclaration: ValueOrDefault(item.dateDeclaration)
+                  dateDeclaration: ValueOrDefault(item.dateDeclaration),
+                  adresseDeclaration: ValueOrDefault(item.adresseDeclaration)
               }
             : undefined,
         audit: {
             dateAudit: ValueOrDefault(item.dateAudit),
             auditType: ValueOrDefault(item.typeAuditLibelle),
-            score: ValueOrDefault(item.scoreAudit)
+            score: ValueOrDefault(item.scoreAudit),
+            adresseRapportAudit: ValueOrDefault(item.adresseRapportAudit)
         }
     };
 }

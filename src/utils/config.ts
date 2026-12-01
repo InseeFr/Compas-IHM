@@ -1,8 +1,7 @@
 declare global {
-  interface Window {
-    runtimeConfig?: Record<string, string>;
-  }
+    interface Window {
+        runtimeConfig?: Record<string, string>;
+    }
 }
 
-export const getConfig = (key: string): string =>
-  globalThis.window?.runtimeConfig?.[key] || "";
+export const getConfig = (key: string): string => globalThis.window?.runtimeConfig?.[key] || "";

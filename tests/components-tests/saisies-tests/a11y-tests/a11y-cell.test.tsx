@@ -12,6 +12,8 @@ import {
     RenderModuleSelections,
     RenderDeclaration,
     RenderDateDeclaration,
+    RenderAdresseDeclaration,
+    RenderAdresseRapportAudit,
     RenderTypeAudit,
     RenderScoreAudit,
     RenderDateAudit
@@ -107,6 +109,58 @@ describe("A11y renders", () => {
             const input = screen.getByLabelText("date de déclaration");
 
             await user.type(input, "2024-02-01");
+
+            expect(onChange).toHaveBeenCalled();
+        });
+    });
+
+    describe("RenderAdresseDeclaration", () => {
+        it("affiche l'adresse de la déclaration saisie", () => {
+            const field = mockField("adresseDeclaration", "https://exemple.fr/declaration");
+
+            render(<RenderAdresseDeclaration {...field} />);
+
+            expect(screen.getByLabelText("Adresse de la déclaration")).toHaveValue(
+                "https://exemple.fr/declaration"
+            );
+        });
+
+        it("envoie null quand l'adresse est vidée", async () => {
+            const user = userEvent.setup();
+            const onChange = vi.fn();
+
+            const field = mockField("adresseDeclaration", "https://exemple.fr/declaration", onChange);
+
+            render(<RenderAdresseDeclaration {...field} />);
+
+            await user.clear(screen.getByLabelText("Adresse de la déclaration"));
+
+            expect(onChange).toHaveBeenCalledWith(null);
+        });
+    });
+
+    describe("RenderAdresseRapportAudit", () => {
+        it("affiche l'adresse du rapport d'audit saisie", () => {
+            const field = mockField("adresseRapportAudit", "https://exemple.fr/audit");
+
+            render(<RenderAdresseRapportAudit {...field} />);
+
+            expect(screen.getByLabelText("Adresse du rapport d'audit")).toHaveValue(
+                "https://exemple.fr/audit"
+            );
+        });
+
+        it("met à jour l'adresse du rapport d'audit", async () => {
+            const user = userEvent.setup();
+            const onChange = vi.fn();
+
+            const field = mockField("adresseRapportAudit", null, onChange);
+
+            render(<RenderAdresseRapportAudit {...field} />);
+
+            const input = screen.getByLabelText("Adresse du rapport d'audit");
+
+            await user.type(input, "https://exemple.fr/audit");
 
             expect(onChange).toHaveBeenCalled();
         });

@@ -328,9 +328,11 @@ export function AsUsedCell(
     );
 }
 
-export function RundeckDureeCell({ row }: Readonly<{ row: { original: GreenITIndicateur } }>,
+export function RundeckDureeCell(
+    { row }: Readonly<{ row: { original: GreenITIndicateur } }>,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    _viewMode: ViewMode) {
+    _viewMode: ViewMode
+) {
     const { _rundeckBatchDureeSort, _rundeckBatchDureeHist } = row.original;
     const hist = _rundeckBatchDureeHist ?? "NR";
     const { icon: Icon, color } = getTrendDisplay(_rundeckBatchDureeSort, hist);
@@ -347,9 +349,11 @@ export function RundeckDureeCell({ row }: Readonly<{ row: { original: GreenITInd
     );
 }
 
-export function RundeckNbExecutionCell({ row }: Readonly<{ row: { original: GreenITIndicateur } }>,
+export function RundeckNbExecutionCell(
+    { row }: Readonly<{ row: { original: GreenITIndicateur } }>,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    _viewMode: ViewMode) {
+    _viewMode: ViewMode
+) {
     const { _rundeckBatchNbExecutionSort, _rundeckBatchNbExecutionHist } = row.original;
     const hist = _rundeckBatchNbExecutionHist ?? "NR";
     const { icon: Icon, color } = getTrendDisplay(_rundeckBatchNbExecutionSort, hist);

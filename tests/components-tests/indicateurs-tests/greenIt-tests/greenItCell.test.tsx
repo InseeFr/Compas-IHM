@@ -337,7 +337,10 @@ describe("RundeckNbExecutionCell", () => {
 
     it("affiche NR sans tendance quand l'historique est absent", () => {
         const row = {
-            original: buildRow({ _rundeckBatchNbExecutionSort: 50, _rundeckBatchNbExecutionHist: undefined })
+            original: buildRow({
+                _rundeckBatchNbExecutionSort: 50,
+                _rundeckBatchNbExecutionHist: undefined
+            })
         };
         render(RundeckNbExecutionCell({ row }, "global"));
         expect(screen.getByTestId("tooltip")).toHaveAttribute("title", "Période précédente : NR");

@@ -35,7 +35,7 @@ const toLocalDateString = (value?: string | Date): string => {
     return value.split("T")[0];
 };
 
-export function RenderModuleSelections({ field, modules }: RenderModuleSelectionsProps) {
+export function RenderModuleSelections({ field, fieldState, modules }: RenderModuleSelectionsProps) {
     const selected = field.value ?? [];
 
     return (
@@ -44,6 +44,7 @@ export function RenderModuleSelections({ field, modules }: RenderModuleSelection
             labelId={"Modules"}
             id={"selected-modules"}
             value={selected}
+            error={!!fieldState.error}
             onChange={e => field.onChange(e.target.value as number[])}
             renderValue={value => (
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
@@ -96,11 +97,46 @@ export function RenderDeclaration({ field }: Readonly<Field<"isDeclaration">>) {
 export function RenderDateDeclaration(field: Readonly<Field<"dateDeclaration">>) {
     return (
         <TextField
-            label="date de déclaration"
             type="date"
+            slotProps={{
+                htmlInput: { "aria-label": "date de déclaration" },
+                inputLabel: { shrink: true }
+            }}
             value={toLocalDateString(field.field.value)}
             onChange={field.field.onChange}
-            slotProps={{ inputLabel: { shrink: true } }}
+            error={!!field.fieldState.error}
+        />
+    );
+}
+
+const AdresseTextField = ({
+    value,
+    onChange,
+    "aria-label": ariaLabel
+}: {
+    value?: string | null;
+    onChange: (value: string | null) => void;
+    "aria-label": string;
+}) => {
+    return (
+        <TextField
+            type="text"
+            slotProps={{
+                htmlInput: { "aria-label": ariaLabel },
+                inputLabel: { shrink: true }
+            }}
+            value={value ?? ""}
+            onChange={e => onChange(e.target.value === "" ? null : e.target.value)}
+        />
+    );
+};
+
+export function RenderAdresseDeclaration({ field }: Readonly<Field<"adresseDeclaration">>) {
+    return (
+        <AdresseTextField
+            value={field.value}
+            onChange={field.onChange}
+            aria-label="Adresse de la déclaration"
         />
     );
 }
@@ -123,15 +159,26 @@ export function RenderTypeAudit({ field }: Readonly<Field<"idIndicateurTypeAudit
     );
 }
 
+export function RenderAdresseRapportAudit({ field }: Readonly<Field<"adresseRapportAudit">>) {
+    return (
+        <AdresseTextField
+            value={field.value}
+            onChange={field.onChange}
+            aria-label="Adresse du rapport d'audit"
+        />
+    );
+}
+
 export function RenderScoreAudit(scoreField: Readonly<Field<"scoreAudit">>) {
     return (
         <TextField
-            label="Score Audit"
             type="number"
-            value={scoreField.field.value ?? 0}
+            slotProps={{ htmlInput: { "aria-label": "Score Audit" } }}
+            value={scoreField.field.value ?? ""}
+            error={!!scoreField.fieldState.error}
             onChange={e => {
                 const value = e.target.value;
-                scoreField.field.onChange(value === "" ? 0 : Number(value));
+                scoreField.field.onChange(value === "" ? undefined : Number(value));
             }}
         />
     );
@@ -140,11 +187,14 @@ export function RenderScoreAudit(scoreField: Readonly<Field<"scoreAudit">>) {
 export function RenderDateAudit(dateAudit: Readonly<Field<"dateAudit">>) {
     return (
         <TextField
-            label="Date Audit"
             type="date"
+            slotProps={{
+                htmlInput: { "aria-label": "Date Audit" },
+                inputLabel: { shrink: true }
+            }}
             value={toLocalDateString(dateAudit.field.value)}
             onChange={dateAudit.field.onChange}
-            slotProps={{ inputLabel: { shrink: true } }}
+            error={!!dateAudit.fieldState.error}
         />
     );
 }

@@ -1,4 +1,4 @@
-import { FormControl, FormLabel } from "@mui/material";
+import { FormControl, FormHelperText, FormLabel } from "@mui/material";
 import {
     Controller,
     type Control,
@@ -6,6 +6,7 @@ import {
     type ControllerRenderProps,
     type FieldValues,
     type Path,
+    type RegisterOptions,
     type UseFormStateReturn
 } from "react-hook-form";
 import type { JSX } from "react";
@@ -16,6 +17,7 @@ interface FormPageLayoutProps<T extends FieldValues, TName extends Path<T>> {
     required?: boolean;
     control: Control<T>;
     name: TName;
+    rules?: RegisterOptions<T, TName>;
     render: ({
         field,
         fieldState,
@@ -31,15 +33,23 @@ export function FormPageLayout<T extends FieldValues, TName extends Path<T>>(
     props: Readonly<FormPageLayoutProps<T, TName>>
 ): JSX.Element {
     return (
-        <FormControl sx={{ m: 1, width: 500 }} required={props.required}>
-            <FormLabel id={props.label} tabIndex={0} aria-label={props.title}>
-                {props.title}
-            </FormLabel>
-            <Controller
-                control={props.control}
-                name={props.name}
-                render={controllerProps => props.render(controllerProps)}
-            />
-        </FormControl>
+        <Controller
+            control={props.control}
+            name={props.name}
+            rules={props.rules}
+            render={({ field, fieldState, formState }) => (
+                <FormControl
+                    sx={{ m: 1, width: 500 }}
+                    required={props.required}
+                    error={!!fieldState.error}
+                >
+                    <FormLabel id={props.label} tabIndex={0} aria-label={props.title}>
+                        {props.title}
+                    </FormLabel>
+                    {props.render({ field, fieldState, formState })}
+                    {fieldState.error && <FormHelperText>{fieldState.error.message}</FormHelperText>}
+                </FormControl>
+            )}
+        />
     );
 }

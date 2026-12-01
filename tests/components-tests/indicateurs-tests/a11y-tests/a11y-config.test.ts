@@ -32,7 +32,10 @@ const mockModule: IndicateursModuleA11Y = {
     typeAuditLibelle: "Audit partiel",
     isDeclaration: true,
     dateAudit: "2025-10-12",
-    dateDeclaration: "2025-10-11"
+    dateDeclaration: "2025-10-11",
+    dateMajInfosSaisie: "2025-11-05",
+    adresseDeclaration: "https://declaration.example.com",
+    adresseRapportAudit: "https://audit.example.com"
 };
 
 const mockModule2: IndicateursModuleA11Y = {
@@ -46,7 +49,10 @@ const mockModule2: IndicateursModuleA11Y = {
     typeAuditLibelle: "Audit complet",
     isDeclaration: true,
     dateAudit: "2025-10-12",
-    dateDeclaration: "2025-10-11"
+    dateDeclaration: "2025-10-11",
+    dateMajInfosSaisie: "2025-11-05",
+    adresseDeclaration: "https://declaration2.example.com",
+    adresseRapportAudit: "https://audit2.example.com"
 };
 
 describe("formatIndicateur", () => {
@@ -59,16 +65,19 @@ describe("formatIndicateur", () => {
             domaine: "D1",
             domaineFonc: "NR",
             notation: "A",
+            dateSaisie: "2025-11-05",
             lettreIssueAccessibilite: "B",
             nbIssueAccessibilite: "5",
             declaration: {
                 hasDeclaration: true,
-                dateDeclaration: "2025-10-11"
+                dateDeclaration: "2025-10-11",
+                adresseDeclaration: "https://declaration.example.com"
             },
             audit: {
                 score: "3",
                 auditType: "Audit partiel",
-                dateAudit: "2025-10-12"
+                dateAudit: "2025-10-12",
+                adresseRapportAudit: "https://audit.example.com"
             }
         };
         expect(resultat).toEqual(actual);
@@ -144,8 +153,8 @@ describe("OnExport", () => {
         expect(entetes).toBeDefined();
 
         expect(csvData).toEqual([
-            `"Module1","S1","D1","NR","A","3","Audit partiel","2025-10-12","B","5"`,
-            `"Module2","S2","D2","NR","C","4","Audit complet","2025-10-12","D","10"`
+            `"Module1","S1","D1","NR","A","3","Audit partiel","2025-10-12","B","5","2025-11-05","https://declaration.example.com","https://audit.example.com"`,
+            `"Module2","S2","D2","NR","C","4","Audit complet","2025-10-12","D","10","2025-11-05","https://declaration2.example.com","https://audit2.example.com"`
         ]);
     });
 
@@ -159,6 +168,7 @@ describe("OnExport", () => {
             lettreIssueAccessibilite: undefined,
             nbIssueAccessibilite: undefined,
             domaineFonc: "",
+            dateSaisie: "2025-11-05",
             declaration: {
                 hasDeclaration: true,
                 dateDeclaration: "2025-10-11"
@@ -184,7 +194,7 @@ describe("OnExport", () => {
 
         expect(headers).toBeDefined();
         expect(csvData).toEqual([
-            `"Module3","S3","D3","","NR","3","Audit complet","2025-10-12","NR","NR"`
+            `"Module3","S3","D3","","NR","3","Audit complet","2025-10-12","NR","NR","2025-11-05","NR","NR"`
         ]);
     });
 

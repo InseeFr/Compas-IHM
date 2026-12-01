@@ -9,7 +9,7 @@ export const setAccessToken = (token: string | undefined): void => {
     accessToken = token;
 };
 
-axiosInstance.interceptors.request.use((config) => {
+axiosInstance.interceptors.request.use(config => {
     if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`;
     }

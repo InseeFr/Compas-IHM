@@ -1,10 +1,11 @@
-import { createRootRouteWithContext, Outlet, useLocation } from "@tanstack/react-router";
+import { createRootRouteWithContext, HeadContent, Outlet, useLocation } from "@tanstack/react-router";
 import Header from "../pages/Header";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { useState, useEffect, useRef } from "react";
 import { darkTheme, lightTheme } from "../themes/create-themes";
 import Footer from "pages/Footer";
 import AccesRapide from "../components/AccesRapide";
+import { ACCESSIBILITE_LEVEL } from "constantes/accessibilite";
 
 export const Route = createRootRouteWithContext()({
     component: RootComponent,
@@ -27,6 +28,7 @@ function RootComponent() {
     return (
         <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
             <CssBaseline />
+            <HeadContent />
             <div
                 ref={skipToRef}
                 tabIndex={-1}
@@ -42,10 +44,10 @@ function RootComponent() {
             />
             <AccesRapide darkMode={darkMode} />
             <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-            <main id="contenu" role="main">
+            <main id="contenu" role="main" tabIndex={-1}>
                 <Outlet />
             </main>
-            <Footer darkmode={darkMode} accessibility={"Non-conforme"} />
+            <Footer darkmode={darkMode} accessibility={ACCESSIBILITE_LEVEL} />
         </ThemeProvider>
     );
 }
