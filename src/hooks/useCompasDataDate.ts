@@ -9,16 +9,14 @@ export function useValidDates() {
 
     useEffect(() => {
         let cancelled = false;
-        getValidDates().then(dates => {
+        void getValidDates().then(dates => {
             if (cancelled) return;
-
             const formatted = dates.map(d => format(parseISO(d), "dd/MM/yyyy"));
             const sorted = [...formatted].sort(
                 (a, b) =>
                     parse(a, "dd/MM/yyyy", new Date()).getTime() -
                     parse(b, "dd/MM/yyyy", new Date()).getTime()
             );
-
             setValidDates(sorted);
             setValidDatesSet(new Set(sorted));
         });
@@ -39,9 +37,11 @@ export function useInitTendanceDates(
     useEffect(() => {
         if (isInitialized.current || validDates.length === 0) return;
 
-        const dateFin = validDates.length >= 2 ? validDates.at(-2) : validDates.at(-1);
+        const dateFin: string | undefined =
+            validDates.length >= 2 ? validDates.at(-1) : validDates.at(0);
 
-        const dateDebut = validDates.length >= 3 ? validDates.at(-3) : dateFin;
+        const dateDebut: string | undefined =
+            validDates.length >= 2 ? validDates.at(-2) : validDates.at(0);
 
         if (!dateDebut || !dateFin) return;
 

@@ -47,7 +47,6 @@ export const GreenItTable = () => {
     const { state, dispatch } = useFilterContext();
     const { stateTendance, dispatchTendance } = useTendanceContext();
     const { validDates, validDatesSet } = useValidDates();
-
     useInitTendanceDates(validDates, dispatchTendance);
 
     const [viewMode, setViewMode] = useState<ViewMode>("global");
