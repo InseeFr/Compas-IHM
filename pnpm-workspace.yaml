@@ -5,12 +5,17 @@ allowBuilds:
   core-js: false
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - fast-uri@3.1.8
+  - '@vitest/mocker@4.1.12'
+  - zod@4.6.6
+  - fast-uri@3.1.9
+  - seroval@1.6.11
+  - seroval@1.6.10
+  - minimatch@11.0.1
+  - cross-spawn@7.1.0
+  - minimatch@11.0.7
+  - minimatch@11.0.8
+
 overrides:
-  brace-expansion: 5.0.12
-  postcss: 8.5.29
-  js-yaml: 4.3.2
   undici: 7.30.1
-  dompurify: 3.4.17
-  seroval: 1.6.8
-  follow-redirects: 1.16.2
-  source-map-js: 1.2.2
