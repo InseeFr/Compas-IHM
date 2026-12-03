@@ -1,4 +1,3 @@
-
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { useInitTendanceDates, useValidDates } from "hooks/useCompasDataDate";
@@ -27,11 +26,7 @@ describe("useValidDates", () => {
     });
 
     it("formate les dates ISO en dd/MM/yyyy et les trie chronologiquement", async () => {
-        mockedGetValidDates.mockResolvedValue([
-            "2024-03-15",
-            "2024-01-10",
-            "2024-02-20"
-        ]);
+        mockedGetValidDates.mockResolvedValue(["2024-03-15", "2024-01-10", "2024-02-20"]);
 
         const { result } = renderHook(() => useValidDates());
 
@@ -39,18 +34,11 @@ describe("useValidDates", () => {
             expect(result.current.validDates).toHaveLength(3);
         });
 
-        expect(result.current.validDates).toEqual([
-            "10/01/2024",
-            "20/02/2024",
-            "15/03/2024"
-        ]);
+        expect(result.current.validDates).toEqual(["10/01/2024", "20/02/2024", "15/03/2024"]);
     });
 
     it("expose les dates triées dans un Set pour un accès rapide", async () => {
-        mockedGetValidDates.mockResolvedValue([
-            "2024-03-15",
-            "2024-01-10"
-        ]);
+        mockedGetValidDates.mockResolvedValue(["2024-03-15", "2024-01-10"]);
 
         const { result } = renderHook(() => useValidDates());
 
@@ -126,11 +114,7 @@ describe("useInitTendanceDates", () => {
     });
 
     it("dispatch GREEN_DATE avec les dates sélectionnées par le hook", () => {
-        const validDates = [
-            "10/01/2024",
-            "20/02/2024",
-            "15/03/2024"
-        ];
+        const validDates = ["10/01/2024", "20/02/2024", "15/03/2024"];
 
         renderHook(() => useInitTendanceDates(validDates, dispatchTendance));
 
@@ -139,8 +123,8 @@ describe("useInitTendanceDates", () => {
         expect(dispatchTendance).toHaveBeenCalledWith({
             type: "GREEN_DATE",
             payload: {
-                dateDebut: "10/01/2024",
-                dateFin: "20/02/2024"
+                dateDebut: "20/02/2024",
+                dateFin: "15/03/2024"
             }
         });
     });
@@ -160,37 +144,27 @@ describe("useInitTendanceDates", () => {
     });
 
     it("ne dispatch qu'une seule fois même si validDates change ensuite (isInitialized)", () => {
-        const { rerender } = renderHook(
-            ({ dates }) => useInitTendanceDates(dates, dispatchTendance),
-            {
-                initialProps: {
-                    dates: ["10/01/2024", "20/02/2024"]
-                }
+        const { rerender } = renderHook(({ dates }) => useInitTendanceDates(dates, dispatchTendance), {
+            initialProps: {
+                dates: ["10/01/2024", "20/02/2024"]
             }
-        );
+        });
 
         expect(dispatchTendance).toHaveBeenCalledTimes(1);
 
         rerender({
-            dates: [
-                "10/01/2024",
-                "20/02/2024",
-                "15/03/2024"
-            ]
+            dates: ["10/01/2024", "20/02/2024", "15/03/2024"]
         });
 
         expect(dispatchTendance).toHaveBeenCalledTimes(1);
     });
 
     it("ne dispatch pas au premier rendu si validDates est vide, puis dispatch une fois rempli", () => {
-        const { rerender } = renderHook(
-            ({ dates }) => useInitTendanceDates(dates, dispatchTendance),
-            {
-                initialProps: {
-                    dates: [] as string[]
-                }
+        const { rerender } = renderHook(({ dates }) => useInitTendanceDates(dates, dispatchTendance), {
+            initialProps: {
+                dates: [] as string[]
             }
-        );
+        });
 
         expect(dispatchTendance).not.toHaveBeenCalled();
 

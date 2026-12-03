@@ -35,14 +35,17 @@ export function useInitTendanceDates(
     const isInitialized = useRef(false);
 
     useEffect(() => {
-    if (isInitialized.current || validDates.length === 0) return;
+        if (isInitialized.current || validDates.length === 0) return;
 
-    const dateFin = validDates.at(-2) ?? validDates.at(-1);
-    const dateDebut = validDates.at(-3) ?? dateFin;
+        const dateFin: string | undefined =
+            validDates.length >= 2 ? validDates.at(-1) : validDates.at(0);
 
-    if (!dateDebut || !dateFin) return;
+        const dateDebut: string | undefined =
+            validDates.length >= 2 ? validDates.at(-2) : validDates.at(0);
 
-    dispatchTendance({ type: "GREEN_DATE", payload: { dateDebut, dateFin } });
-    isInitialized.current = true;
-}, [validDates, dispatchTendance]);
+        if (!dateDebut || !dateFin) return;
+
+        dispatchTendance({ type: "GREEN_DATE", payload: { dateDebut, dateFin } });
+        isInitialized.current = true;
+    }, [validDates, dispatchTendance]);
 }
