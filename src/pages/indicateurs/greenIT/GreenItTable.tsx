@@ -2,7 +2,6 @@ import type { ViewMode } from "constantes/constantes";
 import { useState } from "react";
 import { useFilterContext } from "store/filterContext";
 import { filterByApplicationName } from "constantes/constantes";
-
 import {
     columnsGreenIt,
     onExport,
@@ -127,6 +126,12 @@ export const GreenItTable = () => {
         hasModules: false
     });
 
+    const getGreenDate = (date: string): string | undefined => {
+        const arrayDates: string[] = Array.from(validDatesSet);
+        const index: number = arrayDates.indexOf(date);
+        return arrayDates.at(index - 1);
+    };
+
     return (
         <TablePageLayout
             titleTable="Table Indicateur Écoconception"
@@ -141,8 +146,8 @@ export const GreenItTable = () => {
                         validDatesSet={validDatesSet}
                     />
                     <GreenItDate
-                        lastDate={stateTendance.dateFin}
-                        penultimateDate={stateTendance.dateDebut}
+                        lastDate={getGreenDate(stateTendance.dateFin)}
+                        penultimateDate={getGreenDate(stateTendance.dateDebut)}
                     />
                 </Box>
             }
